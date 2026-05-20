@@ -1,0 +1,41 @@
+from pathlib import Path
+
+from PIL import Image
+from typer.testing import CliRunner
+
+from handwriting.cli import app
+
+runner = CliRunner()
+
+
+def test_cli_recognizes_image(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(app, [str(image_path)])
+
+    assert result.exit_code == 0
+    assert "fake recognized text" in result.stdout
+
+
+def test_cli_writes_result_to_output_file(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    output_path = tmp_path / "result.txt"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(app, [str(image_path), "--output", str(output_path)])
+
+    assert result.exit_code == 0
+    assert output_path.read_text(encoding="utf-8") == "fake recognized text"
+
+
+def test_cli_rejects_invalid_threshold(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(app, [str(image_path), "--threshold", "256"])
+
+    assert result.exit_code != 0
