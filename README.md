@@ -16,10 +16,10 @@ This project is intentionally scoped as a learning project, not a full OCR platf
 
 ## Current Status
 
-The project currently has a working minimal pipeline using a fake OCR backend:
+The project currently has a working minimal pipeline with selectable OCR backends:
 
 ```text
-CLI -> config -> recognizer -> image loading -> preprocessing -> fake OCR -> result
+CLI -> config -> recognizer -> image loading -> preprocessing -> OCR backend -> result
 ```
 
 Implemented so far:
@@ -34,20 +34,22 @@ Implemented so far:
 - structured `RecognitionResult` model
 - OCR backend protocol
 - fake OCR backend for stable tests
+- Tesseract OCR backend
 - public Python API
 - Typer CLI
 - optional CLI output file
+- selectable OCR backend
 - tests, linting, and type checking
 
 Not implemented yet:
 
-- real OCR backend
 - text region or line segmentation
 - Markdown or JSON export
 - debug image output
 
-The fake OCR backend is intentional at this stage. It lets the architecture and tests
-stabilize before adding a real OCR dependency.
+The fake OCR backend is still the default because it keeps tests and examples stable.
+The Tesseract backend is available, but it requires the system `tesseract` program to
+be installed separately.
 
 ## Installation
 
@@ -58,6 +60,15 @@ Install dependencies:
 ```bash
 uv sync --extra dev
 ```
+
+To use the Tesseract backend locally, install the system package too:
+
+```bash
+brew install tesseract
+```
+
+The Python dependency `pytesseract` is installed by `uv`; the Homebrew command installs
+the actual OCR engine that `pytesseract` calls.
 
 ## Usage
 
@@ -85,12 +96,24 @@ Change the preprocessing threshold:
 uv run handwriting-recognition image.png --threshold 180
 ```
 
+Choose an OCR backend:
+
+```bash
+uv run handwriting-recognition image.png --ocr-backend fake
+```
+
+Use Tesseract after installing the system dependency:
+
+```bash
+uv run handwriting-recognition image.png --ocr-backend tesseract
+```
+
 ## Python API
 
 ```python
 from handwriting import HandwritingRecognizer, RecognitionConfig
 
-config = RecognitionConfig(threshold=180)
+config = RecognitionConfig(threshold=180, ocr_backend="fake")
 recognizer = HandwritingRecognizer(config=config)
 
 result = recognizer.recognize("image.png")
@@ -122,12 +145,15 @@ uv run mypy
 
 Next planned steps:
 
-1. Add a real OCR backend.
-2. Keep backend-specific behavior behind the `OCRBackend` protocol.
-3. Add basic segmentation only after single-image OCR works.
+1. Improve Tesseract error handling when the system binary is missing.
+2. Add a small real-image smoke test that is skipped when Tesseract is unavailable.
+3. Add basic segmentation only after single-image OCR works reliably.
 4. Add result export formats once real recognition output exists.
 
 ## Limitations
 
 This is a learning-focused local tool. It is not intended to compete with commercial
 OCR services or large handwriting recognition platforms.
+
+OCR quality depends heavily on image quality. Current preprocessing is intentionally
+minimal and will improve over time.

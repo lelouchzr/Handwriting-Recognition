@@ -39,3 +39,14 @@ def test_cli_rejects_invalid_threshold(tmp_path: Path) -> None:
     result = runner.invoke(app, [str(image_path), "--threshold", "256"])
 
     assert result.exit_code != 0
+
+
+def test_cli_accepts_fake_ocr_backend_option(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(app, [str(image_path), "--ocr-backend", "fake"])
+
+    assert result.exit_code == 0
+    assert "fake recognized text" in result.stdout

@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Literal
 
 import typer
 
@@ -13,8 +14,9 @@ def recognize(
     image_path: Path,
     output: Path | None = None,
     threshold: int = 128,
+    ocr_backend: Literal["fake", "tesseract"] = "fake",
 ) -> None:
-    config = RecognitionConfig(threshold=threshold)
+    config = RecognitionConfig(threshold=threshold, ocr_backend=ocr_backend)
     recognizer = HandwritingRecognizer(config=config)
     result = recognizer.recognize(image_path)
 

@@ -13,3 +13,14 @@ def test_recognition_config_has_default_threshold() -> None:
 def test_recognition_config_rejects_invalid_threshold() -> None:
     with pytest.raises(ValidationError):
         RecognitionConfig(threshold=256)
+
+
+def test_recognition_config_has_default_ocr_backend() -> None:
+    config = RecognitionConfig()
+
+    assert config.ocr_backend == "fake"
+
+
+def test_recognition_config_rejects_unknown_ocr_backend() -> None:
+    with pytest.raises(ValidationError):
+        RecognitionConfig.model_validate({"ocr_backend": "unknown"})
