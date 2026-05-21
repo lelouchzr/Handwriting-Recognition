@@ -1,9 +1,11 @@
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 from typer.testing import CliRunner
 
 from handwriting.cli import app
+from handwriting.exceptions import OCRError
 
 runner = CliRunner()
 
@@ -50,3 +52,18 @@ def test_cli_accepts_fake_ocr_backend_option(tmp_path: Path) -> None:
 
     assert result.exit_code == 0
     assert "fake recognized text" in result.stdout
+
+
+def test_cli_handles_ocr_error(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    with patch(
+        "handwriting.cli.HandwritingRecognizer.recognize",
+        side_effect=OCRError("OCR failed"),
+    ):
+        result = runner.invoke(app, [str(image_path)])
+
+    assert result.exit_code == 1
+    assert "Error: OCR failed" in result.stderr
