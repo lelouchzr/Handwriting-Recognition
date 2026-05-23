@@ -28,4 +28,8 @@ def load_image(path: str | Path) -> Image.Image:
     validated_path = validate_image_path(path)
     image = Image.open(validated_path)
 
-    return image.convert("RGB")
+    source_image: Image.Image = image
+    if image.mode == "P" and "transparency" in image.info:
+        source_image = image.convert("RGBA")
+
+    return source_image.convert("RGB")

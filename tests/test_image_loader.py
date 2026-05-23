@@ -33,10 +33,24 @@ def test_validate_image_path_rejects_unsupported_extension(tmp_path: Path) -> No
     with pytest.raises(ImageLoadError):
         validate_image_path(file_path)
 
+
 def test_load_image_returns_rgb_image(tmp_path: Path) -> None:
     image_temp = Image.new(mode="RGB", size=(10, 10), color="white",)
     image_path = tmp_path / "output.png"
     image_temp.save(image_path)
+
+    loaded_image = load_image(image_path)
+
+    assert loaded_image.mode == "RGB"
+    assert loaded_image.size == (10, 10)
+
+
+def test_load_image_handles_palette_transparency(tmp_path: Path) -> None:
+    image_path = tmp_path / "transparent_palette.png"
+
+    image = Image.new("P", (10, 10))
+    image.info["transparency"] = 0
+    image.save(image_path)
 
     loaded_image = load_image(image_path)
 

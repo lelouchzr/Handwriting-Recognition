@@ -108,6 +108,13 @@ Use Tesseract after installing the system dependency:
 uv run handwriting-recognition image.png --ocr-backend tesseract
 ```
 
+If Tesseract is not installed or is not available on `PATH`, the CLI exits with a
+clear error message:
+
+```text
+Error: Tesseract is not installed or is not available on PATH. Install it with: brew install tesseract
+```
+
 ## Python API
 
 ```python
@@ -145,7 +152,7 @@ uv run mypy
 
 Next planned steps:
 
-1. Improve Tesseract error handling when the system binary is missing.
+1. Manually test the Tesseract backend on a real local image.
 2. Add a small real-image smoke test that is skipped when Tesseract is unavailable.
 3. Add basic segmentation only after single-image OCR works reliably.
 4. Add result export formats once real recognition output exists.
