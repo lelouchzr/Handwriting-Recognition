@@ -16,8 +16,13 @@ def recognize(
     output: Path | None = None,
     threshold: int = 128,
     ocr_backend: Literal["fake", "tesseract"] = "fake",
+    preprocess: bool = True,
 ) -> None:
-    config = RecognitionConfig(threshold=threshold, ocr_backend=ocr_backend)
+    config = RecognitionConfig(
+        threshold=threshold,
+        ocr_backend=ocr_backend,
+        preprocess=preprocess,
+    )
     recognizer = HandwritingRecognizer(config=config)
 
     try:

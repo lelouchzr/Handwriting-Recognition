@@ -67,3 +67,14 @@ def test_cli_handles_ocr_error(tmp_path: Path) -> None:
 
     assert result.exit_code == 1
     assert "Error: OCR failed" in result.stderr
+
+
+def test_cli_accepts_no_preprocess_option(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(app, [str(image_path), "--no-preprocess"])
+
+    assert result.exit_code == 0
+    assert "fake recognized text" in result.stdout

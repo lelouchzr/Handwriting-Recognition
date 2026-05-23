@@ -24,3 +24,9 @@ def test_recognition_config_has_default_ocr_backend() -> None:
 def test_recognition_config_rejects_unknown_ocr_backend() -> None:
     with pytest.raises(ValidationError):
         RecognitionConfig.model_validate({"ocr_backend": "unknown"})
+
+
+def test_recognition_config_has_default_preprocess() -> None:
+    config = RecognitionConfig()
+
+    assert config.preprocess is True

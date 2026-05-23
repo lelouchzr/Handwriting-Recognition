@@ -20,9 +20,11 @@ class HandwritingRecognizer:
 
     def recognize(self, path: str | Path) -> RecognitionResult:
         image = load_image(path)
-        preprocessed_image = preprocess_image(image, threshold=self.config.threshold)
 
-        return self.ocr_backend.recognize(preprocessed_image)
+        if self.config.preprocess:
+            image = preprocess_image(image, threshold=self.config.threshold)
+
+        return self.ocr_backend.recognize(image)
 
 
 def _create_ocr_backend(config: RecognitionConfig) -> OCRBackend:
