@@ -78,3 +78,32 @@ def test_cli_accepts_no_preprocess_option(tmp_path: Path) -> None:
 
     assert result.exit_code == 0
     assert "fake recognized text" in result.stdout
+
+
+def test_cli_writes_debug_image(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    debug_image_path = tmp_path / "debug.png"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(
+        app,
+        [str(image_path), "--debug-image", str(debug_image_path)],
+    )
+
+    assert result.exit_code == 0
+    assert debug_image_path.exists()
+
+
+def test_cli_accepts_preprocess_mode_option(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(
+        app,
+        [str(image_path), "--preprocess-mode", "grayscale"],
+    )
+
+    assert result.exit_code == 0
+    assert "fake recognized text" in result.stdout

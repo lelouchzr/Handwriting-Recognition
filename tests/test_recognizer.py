@@ -47,10 +47,24 @@ def test_recognizer_can_skip_preprocessing(tmp_path: Path) -> None:
     image.save(image_path)
 
     backend = CapturingOCRBackend()
-    config = RecognitionConfig(preprocess=False)
+    config = RecognitionConfig(preprocess_mode="none")
     recognizer = HandwritingRecognizer(config=config, ocr_backend=backend)
 
     result = recognizer.recognize(image_path)
 
     assert result.text == "captured"
     assert backend.image_mode == "RGB"
+
+
+def test_recognizer_can_save_debug_image(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    debug_path = tmp_path / "debug.png"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    config = RecognitionConfig(debug_image_path=debug_path)
+    recognizer = HandwritingRecognizer(config=config)
+
+    recognizer.recognize(image_path)
+
+    assert debug_path.exists()

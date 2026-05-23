@@ -30,3 +30,14 @@ def test_recognition_config_has_default_preprocess() -> None:
     config = RecognitionConfig()
 
     assert config.preprocess is True
+
+
+def test_recognition_config_has_default_preprocess_mode() -> None:
+    config = RecognitionConfig()
+
+    assert config.preprocess_mode == "threshold"
+
+
+def test_recognition_config_rejects_unknown_preprocess_mode() -> None:
+    with pytest.raises(ValidationError):
+        RecognitionConfig.model_validate({"preprocess_mode": "unknown"})

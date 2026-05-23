@@ -2,7 +2,7 @@ from pathlib import Path
 
 from handwriting.config import RecognitionConfig
 from handwriting.image.loader import load_image
-from handwriting.image.preprocessing import preprocess_image
+from handwriting.image.preprocessing import convert_to_grayscale, preprocess_image
 from handwriting.models import RecognitionResult
 from handwriting.ocr.base import OCRBackend
 from handwriting.ocr.fake_backend import FakeOCRBackend
@@ -21,8 +21,19 @@ class HandwritingRecognizer:
     def recognize(self, path: str | Path) -> RecognitionResult:
         image = load_image(path)
 
-        if self.config.preprocess:
+        if self.config.preprocess_mode == "none":
+            pass
+        elif self.config.preprocess_mode == "grayscale":
+            image = convert_to_grayscale(image)
+        elif self.config.preprocess_mode == "threshold":
             image = preprocess_image(image, threshold=self.config.threshold)
+        else:
+            raise ValueError(
+                f"Unsupported preprocess mode: {self.config.preprocess_mode}"
+            )
+
+        if self.config.debug_image_path is not None:
+            image.save(self.config.debug_image_path)
 
         return self.ocr_backend.recognize(image)
 
