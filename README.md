@@ -108,6 +108,25 @@ Use Tesseract after installing the system dependency:
 uv run handwriting-recognition image.png --ocr-backend tesseract
 ```
 
+Tune preprocessing for a specific image:
+
+```bash
+uv run handwriting-recognition image.png --ocr-backend tesseract --preprocess-mode none --output original.txt
+uv run handwriting-recognition image.png --ocr-backend tesseract --preprocess-mode grayscale --output grayscale.txt
+uv run handwriting-recognition image.png --ocr-backend tesseract --preprocess-mode threshold --threshold 220 --output threshold.txt
+```
+
+Save the image that is actually sent to OCR:
+
+```bash
+uv run handwriting-recognition image.png --ocr-backend tesseract --preprocess-mode threshold --threshold 220 --debug-image debug.png
+```
+
+OCR tuning is image-dependent. For one sample document, `threshold` mode with
+`--threshold 220` recognized more section headings than the original or grayscale
+modes. Other images may work better with `none`, `grayscale`, or a different
+threshold value.
+
 If Tesseract is not installed or is not available on `PATH`, the CLI exits with a
 clear error message:
 
