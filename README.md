@@ -96,6 +96,22 @@ Change the preprocessing threshold:
 uv run handwriting-recognition image.png --threshold 180
 ```
 
+Choose a preprocessing mode:
+
+```bash
+uv run handwriting-recognition image.png --preprocess-mode none
+uv run handwriting-recognition image.png --preprocess-mode grayscale
+uv run handwriting-recognition image.png --preprocess-mode threshold
+```
+
+Preprocessing modes:
+
+- `none`: send the loaded RGB image directly to OCR.
+- `grayscale`: convert the image to grayscale before OCR.
+- `threshold`: convert to grayscale, then force pixels to black or white.
+
+The `--threshold` option only affects `threshold` mode.
+
 Choose an OCR backend:
 
 ```bash
@@ -139,7 +155,11 @@ Error: Tesseract is not installed or is not available on PATH. Install it with: 
 ```python
 from handwriting import HandwritingRecognizer, RecognitionConfig
 
-config = RecognitionConfig(threshold=180, ocr_backend="fake")
+config = RecognitionConfig(
+    ocr_backend="fake",
+    preprocess_mode="threshold",
+    threshold=180,
+)
 recognizer = HandwritingRecognizer(config=config)
 
 result = recognizer.recognize("image.png")
