@@ -16,14 +16,12 @@ def recognize(
     output: Path | None = None,
     threshold: int = 128,
     ocr_backend: Literal["fake", "tesseract"] = "fake",
-    preprocess: bool = True,
     debug_image: Path | None = None,
     preprocess_mode: Literal["none", "grayscale", "threshold"] = "threshold",
 ) -> None:
     config = RecognitionConfig(
         threshold=threshold,
         ocr_backend=ocr_backend,
-        preprocess=preprocess,
         debug_image_path=debug_image,
         preprocess_mode=preprocess_mode,
     )
