@@ -1,0 +1,1 @@
+"""Text region detection utilities."""
