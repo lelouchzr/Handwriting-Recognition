@@ -39,12 +39,12 @@ Implemented so far:
 - Typer CLI
 - optional CLI output file
 - selectable OCR backend
+- text, JSON, and Markdown output formats
 - tests, linting, and type checking
 
 Not implemented yet:
 
 - text region or line segmentation
-- Markdown or JSON export
 - debug image output
 
 The fake OCR backend is still the default because it keeps tests and examples stable.
@@ -88,6 +88,26 @@ Write the result to a file:
 
 ```bash
 uv run handwriting-recognition image.png --output result.txt
+```
+
+Choose an output format:
+
+```bash
+uv run handwriting-recognition image.png --output-format text
+uv run handwriting-recognition image.png --output-format json
+uv run handwriting-recognition image.png --output-format markdown
+```
+
+Write JSON output to a file:
+
+```bash
+uv run handwriting-recognition image.png --output-format json --output result.json
+```
+
+Write Markdown output to a file:
+
+```bash
+uv run handwriting-recognition image.png --output-format markdown --output result.md
 ```
 
 Change the preprocessing threshold:

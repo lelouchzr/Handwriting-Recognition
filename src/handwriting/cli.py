@@ -5,6 +5,8 @@ import typer
 
 from handwriting.config import RecognitionConfig
 from handwriting.exceptions import OCRError
+from handwriting.output.json import result_to_json
+from handwriting.output.markdown import result_to_markdown
 from handwriting.recognizer import HandwritingRecognizer
 
 app = typer.Typer()
@@ -18,6 +20,7 @@ def recognize(
     ocr_backend: Literal["fake", "tesseract"] = "fake",
     debug_image: Path | None = None,
     preprocess_mode: Literal["none", "grayscale", "threshold"] = "threshold",
+    output_format: Literal["text", "json", "markdown"] = "text",
 ) -> None:
     config = RecognitionConfig(
         threshold=threshold,
@@ -33,11 +36,17 @@ def recognize(
         typer.echo(f"Error: {exc}", err=True)
         raise typer.Exit(code=1) from exc
 
+    content = result.text
+    if output_format == "json":
+        content = result_to_json(result)
+    elif output_format == "markdown":
+        content = result_to_markdown(result)
+
     if output is None:
-        typer.echo(result.text)
+        typer.echo(content)
         return
 
-    output.write_text(result.text, encoding="utf-8")
+    output.write_text(content, encoding="utf-8")
 
 
 if __name__ == "__main__":

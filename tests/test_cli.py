@@ -96,3 +96,47 @@ def test_cli_accepts_preprocess_mode_option(tmp_path: Path) -> None:
 
     assert result.exit_code == 0
     assert "fake recognized text" in result.stdout
+
+
+def test_cli_outputs_json_format(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(app, [str(image_path), "--output-format", "json"])
+
+    assert result.exit_code == 0
+    assert '"text": "fake recognized text"' in result.stdout
+
+
+def test_cli_writes_json_output_file(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    output_path = tmp_path / "result.json"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(
+        app,
+        [
+            str(image_path),
+            "--output-format",
+            "json",
+            "--output",
+            str(output_path),
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert '"text": "fake recognized text"' in output_path.read_text(encoding="utf-8")
+
+
+def test_cli_outputs_markdown_format(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(app, [str(image_path), "--output-format", "markdown"])
+
+    assert result.exit_code == 0
+    assert "# Recognition Result" in result.stdout
+    assert "fake recognized text" in result.stdout
