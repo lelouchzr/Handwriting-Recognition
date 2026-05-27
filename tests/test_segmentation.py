@@ -28,3 +28,15 @@ def test_detect_text_regions_merges_nearby_dark_regions() -> None:
     boxes = detect_text_regions(image)
 
     assert len(boxes) == 1
+
+
+def test_detect_text_regions_ignores_small_noise() -> None:
+    image = Image.new("RGB", (100, 100), color="white")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((5, 5, 5, 5), fill="black")
+    draw.rectangle((20, 30, 60, 50), fill="black")
+
+    boxes = detect_text_regions(image, min_area=100)
+
+    assert len(boxes) == 1
+    assert boxes[0].x <= 20
