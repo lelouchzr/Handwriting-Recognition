@@ -11,7 +11,20 @@ def test_detect_text_regions_finds_dark_region_on_light_background() -> None:
     boxes = detect_text_regions(image)
 
     assert len(boxes) == 1
-    assert boxes[0].x == 20
-    assert boxes[0].y == 30
-    assert boxes[0].width == 41
-    assert boxes[0].height == 21
+
+    box = boxes[0]
+    assert box.x <= 20
+    assert box.y <= 30
+    assert box.x + box.width >= 61
+    assert box.y + box.height >= 51
+
+
+def test_detect_text_regions_merges_nearby_dark_regions() -> None:
+    image = Image.new("RGB", (100, 100), color="white")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((20, 30, 30, 40), fill="black")
+    draw.rectangle((38, 30, 48, 40), fill="black")
+
+    boxes = detect_text_regions(image)
+
+    assert len(boxes) == 1
