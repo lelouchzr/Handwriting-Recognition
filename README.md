@@ -43,15 +43,16 @@ Implemented so far:
 - optional text region segmentation
 - optional OCR per detected region
 - debug image output
+- debug region visualization
 - documentation pages
 - GitHub Actions CI
-- public domain example image
+- public domain example images
 - tests, linting, and type checking
 
 Not implemented yet:
 
 - advanced segmentation for complex pages
-- bounding box visualization
+- trained handwriting model
 
 The fake OCR backend is still the default because it keeps tests and examples stable.
 The Tesseract backend is available, but it requires the system `tesseract` program to
@@ -170,6 +171,21 @@ Run OCR per detected region:
 uv run handwriting-recognition image.png --ocr-backend tesseract --segment-regions
 ```
 
+Save detected text regions as an annotated image:
+
+```bash
+uv run handwriting-recognition image.png --debug-regions regions.png
+```
+
+Tune region detection:
+
+```bash
+uv run handwriting-recognition image.png --segment-regions --min-region-area 100 --min-region-width 10 --min-region-height 5 --region-padding 4
+```
+
+Region options are useful when segmentation creates boxes that are too small,
+too noisy, or too tight around the text.
+
 OCR tuning is image-dependent. For one sample document, `threshold` mode with
 `--threshold 220` recognized more section headings than the original or grayscale
 modes. Other images may work better with `none`, `grayscale`, or a different
@@ -192,6 +208,8 @@ config = RecognitionConfig(
     preprocess_mode="threshold",
     threshold=180,
     segment_regions=False,
+    min_region_area=25,
+    region_padding=0,
 )
 recognizer = HandwritingRecognizer(config=config)
 
@@ -205,11 +223,52 @@ boxes.
 
 ## Examples
 
-The `examples/` folder contains a public domain handwriting sample from Wikimedia
-Commons with source attribution.
+The `examples/` folder contains public domain sample images from Wikimedia
+Commons with source attribution:
+
+- a clear printed sample
+- a simple handwriting sample
+- an aged/noisier printed sample
 
 ```bash
-uv run handwriting-recognition examples/hello-handwriting-sample.jpg --ocr-backend tesseract
+uv run handwriting-recognition examples/printed-ocr-sample.png --ocr-backend tesseract --preprocess-mode threshold --threshold 220
+```
+
+## Screenshots
+
+Original example image:
+
+![Original OCR example](docs/assets/example-original.png)
+
+Preprocessed image sent to OCR:
+
+![Preprocessed OCR example](docs/assets/example-preprocessed.png)
+
+Detected text regions:
+
+![Detected OCR regions](docs/assets/example-regions.png)
+
+Example text output:
+
+```text
+fake recognized text
+```
+
+Example JSON output:
+
+```json
+{
+  "text": "fake recognized text",
+  "regions": []
+}
+```
+
+Example Markdown output:
+
+```markdown
+# Recognition Result
+
+fake recognized text
 ```
 
 ## Documentation
@@ -217,6 +276,8 @@ uv run handwriting-recognition examples/hello-handwriting-sample.jpg --ocr-backe
 - [Architecture](docs/architecture.md)
 - [Usage](docs/usage.md)
 - [Roadmap](docs/roadmap.md)
+- [Evaluation Notes](docs/evaluation.md)
+- [Verification Checklist](docs/verification.md)
 
 ## Development
 

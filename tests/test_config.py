@@ -43,6 +43,23 @@ def test_recognition_config_disables_region_segmentation_by_default() -> None:
     assert config.segment_regions is False
 
 
+def test_recognition_config_has_no_debug_regions_path_by_default() -> None:
+    config = RecognitionConfig()
+
+    assert config.debug_regions_path is None
+
+
 def test_recognition_config_rejects_negative_min_region_area() -> None:
     with pytest.raises(ValidationError):
         RecognitionConfig(min_region_area=-1)
+
+
+def test_recognition_config_has_default_region_padding() -> None:
+    config = RecognitionConfig()
+
+    assert config.region_padding == 0
+
+
+def test_recognition_config_rejects_negative_region_padding() -> None:
+    with pytest.raises(ValidationError):
+        RecognitionConfig(region_padding=-1)

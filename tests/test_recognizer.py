@@ -10,12 +10,19 @@ from handwriting.recognizer import HandwritingRecognizer
 class CapturingOCRBackend:
     def __init__(self) -> None:
         self.image_mode: str | None = None
+        self.image_size: tuple[int, int] | None = None
         self.call_count = 0
 
     def recognize(self, image: Image.Image) -> RecognitionResult:
         self.image_mode = image.mode
+        self.image_size = image.size
         self.call_count += 1
         return RecognitionResult(text="captured")
+
+
+class EmptyOCRBackend:
+    def recognize(self, image: Image.Image) -> RecognitionResult:
+        return RecognitionResult(text="")
 
 
 def test_recognizer_returns_ocr_result(tmp_path: Path) -> None:
@@ -72,6 +79,25 @@ def test_recognizer_can_save_debug_image(tmp_path: Path) -> None:
     assert debug_path.exists()
 
 
+def test_recognizer_can_save_debug_regions_image(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    debug_regions_path = tmp_path / "regions.png"
+    image = Image.new("RGB", (80, 80), color="white")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((10, 10, 40, 25), fill="black")
+    image.save(image_path)
+
+    config = RecognitionConfig(
+        debug_regions_path=debug_regions_path,
+        preprocess_mode="none",
+    )
+    recognizer = HandwritingRecognizer(config=config)
+
+    recognizer.recognize(image_path)
+
+    assert debug_regions_path.exists()
+
+
 def test_recognizer_can_run_ocr_per_detected_region(tmp_path: Path) -> None:
     image_path = tmp_path / "note.png"
     image = Image.new("RGB", (120, 80), color="white")
@@ -93,3 +119,46 @@ def test_recognizer_can_run_ocr_per_detected_region(tmp_path: Path) -> None:
     assert backend.call_count == 2
     assert result.text == "captured\ncaptured"
     assert len(result.regions) == 2
+
+
+def test_recognizer_skips_empty_region_text(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (80, 80), color="white")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((10, 10, 40, 25), fill="black")
+    image.save(image_path)
+
+    config = RecognitionConfig(
+        preprocess_mode="none",
+        segment_regions=True,
+        min_region_area=50,
+    )
+    recognizer = HandwritingRecognizer(config=config, ocr_backend=EmptyOCRBackend())
+
+    result = recognizer.recognize(image_path)
+
+    assert result.text == ""
+    assert result.regions == []
+
+
+def test_recognizer_adds_padding_to_region_crop(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (80, 80), color="white")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((20, 20, 30, 30), fill="black")
+    image.save(image_path)
+
+    backend = CapturingOCRBackend()
+    config = RecognitionConfig(
+        preprocess_mode="none",
+        segment_regions=True,
+        min_region_area=50,
+        region_padding=5,
+    )
+    recognizer = HandwritingRecognizer(config=config, ocr_backend=backend)
+
+    recognizer.recognize(image_path)
+
+    assert backend.image_size is not None
+    assert backend.image_size[0] > 11
+    assert backend.image_size[1] > 11

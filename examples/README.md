@@ -2,13 +2,23 @@
 
 This folder contains local example assets for manual OCR testing.
 
+## Files
+
+- `printed-ocr-sample.png`: clear printed text sample.
+- `hello-handwriting-sample.jpg`: simple handwriting sample.
+- `aged-ocr-sample.jpg`: older, noisier scanned text sample.
+
 ## Sources
 
 - `hello-handwriting-sample.jpg` comes from Wikimedia Commons:
   <https://commons.wikimedia.org/wiki/File:Hello_handwriting_sample.JPG>
+- `printed-ocr-sample.png` comes from Wikimedia Commons:
+  <https://commons.wikimedia.org/wiki/File:Echantillon_OCR_Dickens_Ami_commun.png>
+- `aged-ocr-sample.jpg` comes from Wikimedia Commons:
+  <https://commons.wikimedia.org/wiki/File:Test_OCR_document_2.jpg>
 
-The file is public domain. The Wikimedia Commons page lists it as released into
-the public domain by the copyright holder.
+The Wikimedia Commons pages list these files as public domain or public domain
+marked. Check the source pages before reusing them outside this project.
 
 ## Try It
 
@@ -16,9 +26,14 @@ the public domain by the copyright holder.
 uv run handwriting-recognition examples/hello-handwriting-sample.jpg --ocr-backend tesseract
 ```
 
-Try different preprocessing modes:
+Try the printed sample:
 
 ```bash
-uv run handwriting-recognition examples/hello-handwriting-sample.jpg --ocr-backend tesseract --preprocess-mode none
-uv run handwriting-recognition examples/hello-handwriting-sample.jpg --ocr-backend tesseract --preprocess-mode threshold --threshold 220
+uv run handwriting-recognition examples/printed-ocr-sample.png --ocr-backend tesseract --preprocess-mode threshold --threshold 220
+```
+
+Try the aged sample:
+
+```bash
+uv run handwriting-recognition examples/aged-ocr-sample.jpg --ocr-backend tesseract --preprocess-mode threshold --threshold 180
 ```

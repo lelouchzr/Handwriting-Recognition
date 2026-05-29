@@ -38,6 +38,8 @@ background. It applies thresholding, dilation, contour detection, size filtering
 and top-to-bottom / left-to-right sorting.
 
 Segmentation is optional because OCR quality depends heavily on the input image.
+The CLI exposes minimum area, width, height, and crop padding controls for tuning
+simple pages.
 
 ## OCR Backends
 

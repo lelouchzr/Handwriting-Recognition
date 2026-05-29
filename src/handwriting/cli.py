@@ -19,16 +19,26 @@ def recognize(
     threshold: int = 128,
     ocr_backend: Literal["fake", "tesseract"] = "fake",
     debug_image: Path | None = None,
+    debug_regions: Path | None = None,
     preprocess_mode: Literal["none", "grayscale", "threshold"] = "threshold",
     output_format: Literal["text", "json", "markdown"] = "text",
     segment_regions: bool = False,
+    min_region_area: int = 25,
+    min_region_width: int = 1,
+    min_region_height: int = 1,
+    region_padding: int = 0,
 ) -> None:
     config = RecognitionConfig(
         threshold=threshold,
         ocr_backend=ocr_backend,
         debug_image_path=debug_image,
+        debug_regions_path=debug_regions,
         preprocess_mode=preprocess_mode,
         segment_regions=segment_regions,
+        min_region_area=min_region_area,
+        min_region_width=min_region_width,
+        min_region_height=min_region_height,
+        region_padding=region_padding,
     )
     recognizer = HandwritingRecognizer(config=config)
 

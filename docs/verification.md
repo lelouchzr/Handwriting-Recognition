@@ -1,0 +1,33 @@
+# Verification Checklist
+
+Run these checks before pushing changes or building a distribution:
+
+```bash
+uv run pytest
+uv run ruff check .
+uv run mypy
+uv build
+```
+
+Verify the CLI on the included examples:
+
+```bash
+uv run handwriting-recognition examples/printed-ocr-sample.png --output-format text
+uv run handwriting-recognition examples/printed-ocr-sample.png --output-format json
+uv run handwriting-recognition examples/printed-ocr-sample.png --output-format markdown
+uv run handwriting-recognition examples/printed-ocr-sample.png --debug-image debug.png
+uv run handwriting-recognition examples/printed-ocr-sample.png --debug-regions regions.png
+```
+
+For real Tesseract checks, install the system binary first:
+
+```bash
+brew install tesseract
+uv run handwriting-recognition examples/printed-ocr-sample.png --ocr-backend tesseract
+```
+
+Before committing:
+
+- Do not commit local root-level debug images or text outputs.
+- Keep example sources documented in `examples/README.md`.
+- Make sure README commands still match the CLI help output.

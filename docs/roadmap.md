@@ -13,6 +13,7 @@
 - basic OpenCV text region detection
 - optional OCR per detected region
 - tests, linting, typing, and CI
+- example images and manual evaluation notes
 
 ## Next
 

@@ -33,10 +33,22 @@ Save debug images:
 uv run handwriting-recognition image.png --debug-image debug.png
 ```
 
+Save detected text regions:
+
+```bash
+uv run handwriting-recognition image.png --debug-regions regions.png
+```
+
 Enable region segmentation:
 
 ```bash
 uv run handwriting-recognition image.png --segment-regions
+```
+
+Tune region segmentation:
+
+```bash
+uv run handwriting-recognition image.png --segment-regions --min-region-area 100 --min-region-width 10 --min-region-height 5 --region-padding 4
 ```
 
 Export formats:
@@ -57,6 +69,8 @@ config = RecognitionConfig(
     preprocess_mode="threshold",
     threshold=220,
     segment_regions=False,
+    min_region_area=25,
+    region_padding=0,
 )
 
 recognizer = HandwritingRecognizer(config=config)
