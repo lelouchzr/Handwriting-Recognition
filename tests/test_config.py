@@ -35,3 +35,14 @@ def test_recognition_config_has_default_preprocess_mode() -> None:
 def test_recognition_config_rejects_unknown_preprocess_mode() -> None:
     with pytest.raises(ValidationError):
         RecognitionConfig.model_validate({"preprocess_mode": "unknown"})
+
+
+def test_recognition_config_disables_region_segmentation_by_default() -> None:
+    config = RecognitionConfig()
+
+    assert config.segment_regions is False
+
+
+def test_recognition_config_rejects_negative_min_region_area() -> None:
+    with pytest.raises(ValidationError):
+        RecognitionConfig(min_region_area=-1)

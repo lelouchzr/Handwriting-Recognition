@@ -40,12 +40,18 @@ Implemented so far:
 - optional CLI output file
 - selectable OCR backend
 - text, JSON, and Markdown output formats
+- optional text region segmentation
+- optional OCR per detected region
+- debug image output
+- documentation pages
+- GitHub Actions CI
+- public domain example image
 - tests, linting, and type checking
 
 Not implemented yet:
 
-- text region or line segmentation
-- debug image output
+- advanced segmentation for complex pages
+- bounding box visualization
 
 The fake OCR backend is still the default because it keeps tests and examples stable.
 The Tesseract backend is available, but it requires the system `tesseract` program to
@@ -158,6 +164,12 @@ Save the image that is actually sent to OCR:
 uv run handwriting-recognition image.png --ocr-backend tesseract --preprocess-mode threshold --threshold 220 --debug-image debug.png
 ```
 
+Run OCR per detected region:
+
+```bash
+uv run handwriting-recognition image.png --ocr-backend tesseract --segment-regions
+```
+
 OCR tuning is image-dependent. For one sample document, `threshold` mode with
 `--threshold 220` recognized more section headings than the original or grayscale
 modes. Other images may work better with `none`, `grayscale`, or a different
@@ -179,6 +191,7 @@ config = RecognitionConfig(
     ocr_backend="fake",
     preprocess_mode="threshold",
     threshold=180,
+    segment_regions=False,
 )
 recognizer = HandwritingRecognizer(config=config)
 
@@ -186,6 +199,24 @@ result = recognizer.recognize("image.png")
 
 print(result.text)
 ```
+
+When `segment_regions=True`, `result.regions` contains per-region text and bounding
+boxes.
+
+## Examples
+
+The `examples/` folder contains a public domain handwriting sample from Wikimedia
+Commons with source attribution.
+
+```bash
+uv run handwriting-recognition examples/hello-handwriting-sample.jpg --ocr-backend tesseract
+```
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Usage](docs/usage.md)
+- [Roadmap](docs/roadmap.md)
 
 ## Development
 
@@ -211,10 +242,10 @@ uv run mypy
 
 Next planned steps:
 
-1. Manually test the Tesseract backend on a real local image.
-2. Add a small real-image smoke test that is skipped when Tesseract is unavailable.
-3. Add basic segmentation only after single-image OCR works reliably.
-4. Add result export formats once real recognition output exists.
+1. Improve segmentation on real handwritten pages.
+2. Add bounding box visualization for detected regions.
+3. Add more example images and expected outputs.
+4. Refine structured OCR metadata if useful.
 
 ## Limitations
 

@@ -1,8 +1,4 @@
-from pydantic import BaseModel
-
-
-class RecognitionResult(BaseModel):
-    text: str
+from pydantic import BaseModel, Field
 
 
 class BoundingBox(BaseModel):
@@ -10,3 +6,13 @@ class BoundingBox(BaseModel):
     y: int
     width: int
     height: int
+
+
+class RecognizedRegion(BaseModel):
+    text: str
+    bounding_box: BoundingBox
+
+
+class RecognitionResult(BaseModel):
+    text: str
+    regions: list[RecognizedRegion] = Field(default_factory=list)

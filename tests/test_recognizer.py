@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from handwriting.config import RecognitionConfig
 from handwriting.models import RecognitionResult
@@ -10,9 +10,11 @@ from handwriting.recognizer import HandwritingRecognizer
 class CapturingOCRBackend:
     def __init__(self) -> None:
         self.image_mode: str | None = None
+        self.call_count = 0
 
     def recognize(self, image: Image.Image) -> RecognitionResult:
         self.image_mode = image.mode
+        self.call_count += 1
         return RecognitionResult(text="captured")
 
 
@@ -68,3 +70,26 @@ def test_recognizer_can_save_debug_image(tmp_path: Path) -> None:
     recognizer.recognize(image_path)
 
     assert debug_path.exists()
+
+
+def test_recognizer_can_run_ocr_per_detected_region(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (120, 80), color="white")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((10, 10, 40, 25), fill="black")
+    draw.rectangle((10, 45, 40, 60), fill="black")
+    image.save(image_path)
+
+    backend = CapturingOCRBackend()
+    config = RecognitionConfig(
+        preprocess_mode="none",
+        segment_regions=True,
+        min_region_area=50,
+    )
+    recognizer = HandwritingRecognizer(config=config, ocr_backend=backend)
+
+    result = recognizer.recognize(image_path)
+
+    assert backend.call_count == 2
+    assert result.text == "captured\ncaptured"
+    assert len(result.regions) == 2

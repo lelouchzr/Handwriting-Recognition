@@ -9,4 +9,4 @@ def test_result_to_json_exports_recognition_result() -> None:
 
     exported = result_to_json(result)
 
-    assert json.loads(exported) == {"text": "hello world"}
+    assert json.loads(exported) == {"text": "hello world", "regions": []}

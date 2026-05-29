@@ -7,7 +7,12 @@ from PIL import Image
 from handwriting.models import BoundingBox
 
 
-def detect_text_regions(image: Image.Image, min_area: int = 25) -> list[BoundingBox]:
+def detect_text_regions(
+    image: Image.Image,
+    min_area: int = 25,
+    min_width: int = 1,
+    min_height: int = 1,
+) -> list[BoundingBox]:
     grayscale = image.convert("L")
     image_array = np.array(grayscale)
 
@@ -28,6 +33,8 @@ def detect_text_regions(image: Image.Image, min_area: int = 25) -> list[Bounding
     for contour in contours:
         x, y, width, height = cv2.boundingRect(contour)
         if width * height < min_area:
+            continue
+        if width < min_width or height < min_height:
             continue
 
         boxes.append(BoundingBox(x=x, y=y, width=width, height=height))

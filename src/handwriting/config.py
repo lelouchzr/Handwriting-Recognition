@@ -9,3 +9,7 @@ class RecognitionConfig(BaseModel):
     ocr_backend: Literal["fake", "tesseract"] = "fake"
     debug_image_path: Path | None = None
     preprocess_mode: Literal["none", "grayscale", "threshold"] = "threshold"
+    segment_regions: bool = False
+    min_region_area: int = Field(default=25, ge=0)
+    min_region_width: int = Field(default=1, ge=0)
+    min_region_height: int = Field(default=1, ge=0)

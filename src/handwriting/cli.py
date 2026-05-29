@@ -21,12 +21,14 @@ def recognize(
     debug_image: Path | None = None,
     preprocess_mode: Literal["none", "grayscale", "threshold"] = "threshold",
     output_format: Literal["text", "json", "markdown"] = "text",
+    segment_regions: bool = False,
 ) -> None:
     config = RecognitionConfig(
         threshold=threshold,
         ocr_backend=ocr_backend,
         debug_image_path=debug_image,
         preprocess_mode=preprocess_mode,
+        segment_regions=segment_regions,
     )
     recognizer = HandwritingRecognizer(config=config)
 

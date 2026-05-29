@@ -1,10 +1,11 @@
-from handwriting.models import BoundingBox, RecognitionResult
+from handwriting.models import BoundingBox, RecognitionResult, RecognizedRegion
 
 
 def test_recognition_result_stores_text() -> None:
     result = RecognitionResult(text="hello world")
 
     assert result.text == "hello world"
+    assert result.regions == []
 
 
 def test_bounding_box_stores_region_coordinates() -> None:
@@ -14,3 +15,11 @@ def test_bounding_box_stores_region_coordinates() -> None:
     assert box.y == 20
     assert box.width == 30
     assert box.height == 40
+
+
+def test_recognized_region_stores_text_and_bounding_box() -> None:
+    box = BoundingBox(x=1, y=2, width=3, height=4)
+    region = RecognizedRegion(text="hello", bounding_box=box)
+
+    assert region.text == "hello"
+    assert region.bounding_box == box
