@@ -11,17 +11,19 @@
 - text, JSON, and Markdown output
 - debug image output
 - basic OpenCV text region detection
+- bounding box visualization for detected regions
 - optional OCR per detected region
 - tests, linting, typing, and CI
 - example images and manual evaluation notes
+- README screenshots and before/after preprocessing examples
 
 ## Next
 
 - Improve segmentation on real handwritten pages.
-- Add optional visualization of detected bounding boxes.
 - Add more structured OCR metadata if useful.
-- Add more example images and expected outputs.
-- Improve documentation with screenshots and before/after preprocessing examples.
+- Add deskewing for slightly rotated scans.
+- Keep example outputs aligned with real OCR results.
+- Add more example images only if they show a new limitation or behavior.
 
 ## Out Of Scope For Now
 

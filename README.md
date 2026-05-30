@@ -278,6 +278,21 @@ fake recognized text
 - [Roadmap](docs/roadmap.md)
 - [Evaluation Notes](docs/evaluation.md)
 - [Verification Checklist](docs/verification.md)
+- [Contributing](docs/contributing.md)
+
+## Learning Goals
+
+This project was built to practice the full shape of a small OCR pipeline, not just
+calling an OCR library directly. The main learning goals were:
+
+- designing a clean Python package with a CLI and public API
+- understanding how image preprocessing changes OCR results
+- comparing OCR output across original, grayscale, and thresholded images
+- detecting simple text regions and preserving reading order
+- keeping OCR backends behind a small interface
+- exporting the same recognition result as text, JSON, or Markdown
+- documenting real limitations instead of hiding imperfect OCR results
+- maintaining code quality with tests, typing, linting, and CI
 
 ## Development
 
@@ -304,9 +319,9 @@ uv run mypy
 Next planned steps:
 
 1. Improve segmentation on real handwritten pages.
-2. Add bounding box visualization for detected regions.
-3. Add more example images and expected outputs.
-4. Refine structured OCR metadata if useful.
+2. Add deskewing for slightly rotated scans.
+3. Refine structured OCR metadata if useful.
+4. Keep documentation and examples aligned with real OCR results.
 
 ## Limitations
 
