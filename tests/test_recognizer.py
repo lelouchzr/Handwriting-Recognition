@@ -79,6 +79,22 @@ def test_recognizer_can_save_debug_image(tmp_path: Path) -> None:
     assert debug_path.exists()
 
 
+def test_recognizer_can_deskew_before_ocr(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (80, 40), color="white")
+    image.save(image_path)
+
+    backend = CapturingOCRBackend()
+    config = RecognitionConfig(preprocess_mode="none", deskew=True)
+    recognizer = HandwritingRecognizer(config=config, ocr_backend=backend)
+
+    result = recognizer.recognize(image_path)
+
+    assert result.text == "captured"
+    assert backend.image_mode == "RGB"
+    assert backend.image_size == (80, 40)
+
+
 def test_recognizer_can_save_debug_regions_image(tmp_path: Path) -> None:
     image_path = tmp_path / "note.png"
     debug_regions_path = tmp_path / "regions.png"

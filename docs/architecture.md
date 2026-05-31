@@ -23,6 +23,7 @@ loads images with Pillow, and normalizes loaded images to RGB.
 
 - grayscale conversion
 - thresholding
+- deskewing for simple rotated scans
 - a minimal preprocessing pipeline
 
 The recognizer supports three preprocessing modes:
@@ -30,6 +31,10 @@ The recognizer supports three preprocessing modes:
 - `none`
 - `grayscale`
 - `threshold`
+
+Deskewing is optional and runs after the selected preprocessing mode. It detects
+the dominant angle of dark pixels with OpenCV and rotates the image before debug
+output, segmentation, or OCR.
 
 ## Segmentation
 

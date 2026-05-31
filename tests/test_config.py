@@ -37,6 +37,12 @@ def test_recognition_config_rejects_unknown_preprocess_mode() -> None:
         RecognitionConfig.model_validate({"preprocess_mode": "unknown"})
 
 
+def test_recognition_config_disables_deskew_by_default() -> None:
+    config = RecognitionConfig()
+
+    assert config.deskew is False
+
+
 def test_recognition_config_disables_region_segmentation_by_default() -> None:
     config = RecognitionConfig()
 

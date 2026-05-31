@@ -42,7 +42,6 @@ Good next contributions:
 
 - preprocessing improvements
 - better text region filtering
-- deskewing for simple rotated scans
 - clearer documentation or examples
 - small metadata improvements in recognition results
 

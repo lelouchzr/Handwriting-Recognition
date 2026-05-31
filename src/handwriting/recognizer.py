@@ -4,7 +4,11 @@ from PIL import Image
 
 from handwriting.config import RecognitionConfig
 from handwriting.image.loader import load_image
-from handwriting.image.preprocessing import convert_to_grayscale, preprocess_image
+from handwriting.image.preprocessing import (
+    convert_to_grayscale,
+    deskew_image,
+    preprocess_image,
+)
 from handwriting.image.segmentation import detect_text_regions
 from handwriting.image.visualization import draw_bounding_boxes
 from handwriting.models import BoundingBox, RecognitionResult, RecognizedRegion
@@ -35,6 +39,9 @@ class HandwritingRecognizer:
             raise ValueError(
                 f"Unsupported preprocess mode: {self.config.preprocess_mode}"
             )
+
+        if self.config.deskew:
+            image = deskew_image(image)
 
         if self.config.debug_image_path is not None:
             image.save(self.config.debug_image_path)

@@ -5,6 +5,7 @@
 - Python package foundation
 - image loading
 - preprocessing
+- deskew preprocessing for simple rotated scans
 - fake OCR backend
 - Tesseract OCR backend
 - CLI
@@ -21,7 +22,6 @@
 
 - Improve segmentation on real handwritten pages.
 - Add more structured OCR metadata if useful.
-- Add deskewing for slightly rotated scans.
 - Keep example outputs aligned with real OCR results.
 - Add more example images only if they show a new limitation or behavior.
 
