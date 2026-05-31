@@ -27,6 +27,13 @@ uv run handwriting-recognition image.png --preprocess-mode grayscale
 uv run handwriting-recognition image.png --preprocess-mode threshold --threshold 220
 ```
 
+Correct simple scan rotation before OCR:
+
+```bash
+uv run handwriting-recognition image.png --deskew
+uv run handwriting-recognition image.png --preprocess-mode threshold --threshold 220 --deskew
+```
+
 Save debug images:
 
 ```bash
@@ -68,6 +75,7 @@ config = RecognitionConfig(
     ocr_backend="tesseract",
     preprocess_mode="threshold",
     threshold=220,
+    deskew=True,
     segment_regions=False,
     min_region_area=25,
     region_padding=0,

@@ -113,6 +113,17 @@ def test_cli_accepts_preprocess_mode_option(tmp_path: Path) -> None:
     assert "fake recognized text" in result.stdout
 
 
+def test_cli_accepts_deskew_option(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (20, 20), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(app, [str(image_path), "--deskew"])
+
+    assert result.exit_code == 0
+    assert "fake recognized text" in result.stdout
+
+
 def test_cli_outputs_json_format(tmp_path: Path) -> None:
     image_path = tmp_path / "note.png"
     image = Image.new("RGB", (10, 10), color="white")

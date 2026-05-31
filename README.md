@@ -30,6 +30,7 @@ Implemented so far:
 - RGB conversion for loaded images
 - grayscale preprocessing
 - threshold preprocessing
+- optional deskew preprocessing
 - configurable threshold
 - structured `RecognitionResult` model
 - OCR backend protocol
@@ -139,6 +140,15 @@ Preprocessing modes:
 
 The `--threshold` option only affects `threshold` mode.
 
+Correct a slightly rotated scan before OCR:
+
+```bash
+uv run handwriting-recognition image.png --deskew
+```
+
+The `--deskew` option runs after the selected preprocessing mode and before OCR,
+debug image output, region segmentation, or region visualization.
+
 Choose an OCR backend:
 
 ```bash
@@ -157,6 +167,7 @@ Tune preprocessing for a specific image:
 uv run handwriting-recognition image.png --ocr-backend tesseract --preprocess-mode none --output original.txt
 uv run handwriting-recognition image.png --ocr-backend tesseract --preprocess-mode grayscale --output grayscale.txt
 uv run handwriting-recognition image.png --ocr-backend tesseract --preprocess-mode threshold --threshold 220 --output threshold.txt
+uv run handwriting-recognition image.png --ocr-backend tesseract --preprocess-mode threshold --threshold 220 --deskew --output deskewed.txt
 ```
 
 Save the image that is actually sent to OCR:
@@ -207,6 +218,7 @@ config = RecognitionConfig(
     ocr_backend="fake",
     preprocess_mode="threshold",
     threshold=180,
+    deskew=False,
     segment_regions=False,
     min_region_area=25,
     region_padding=0,
@@ -288,6 +300,7 @@ calling an OCR library directly. The main learning goals were:
 - designing a clean Python package with a CLI and public API
 - understanding how image preprocessing changes OCR results
 - comparing OCR output across original, grayscale, and thresholded images
+- correcting simple scan rotation before OCR
 - detecting simple text regions and preserving reading order
 - keeping OCR backends behind a small interface
 - exporting the same recognition result as text, JSON, or Markdown
@@ -319,9 +332,8 @@ uv run mypy
 Next planned steps:
 
 1. Improve segmentation on real handwritten pages.
-2. Add deskewing for slightly rotated scans.
-3. Refine structured OCR metadata if useful.
-4. Keep documentation and examples aligned with real OCR results.
+2. Refine structured OCR metadata if useful.
+3. Keep documentation and examples aligned with real OCR results.
 
 ## Limitations
 
