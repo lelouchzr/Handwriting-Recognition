@@ -8,6 +8,7 @@
 - deskew preprocessing for simple rotated scans
 - fake OCR backend
 - Tesseract OCR backend
+- OCR confidence metadata
 - CLI
 - text, JSON, and Markdown output
 - debug image output
@@ -21,7 +22,6 @@
 ## Next
 
 - Improve segmentation on real handwritten pages.
-- Add more structured OCR metadata if useful.
 - Keep example outputs aligned with real OCR results.
 - Add more example images only if they show a new limitation or behavior.
 

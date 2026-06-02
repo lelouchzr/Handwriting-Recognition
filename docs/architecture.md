@@ -58,12 +58,17 @@ def recognize(self, image: Image.Image) -> RecognitionResult:
 Current backends:
 
 - `FakeOCRBackend` for stable tests and architecture checks
-- `TesseractBackend` for local OCR through `pytesseract`
+- `TesseractBackend` for local OCR through `pytesseract`, including average
+  confidence when Tesseract provides word-level confidence values
 
 ## Results
 
-`RecognitionResult` keeps a simple `text` field for common usage and an optional
-list of `RecognizedRegion` values when region segmentation is enabled.
+`RecognitionResult` keeps a simple `text` field for common usage, an optional
+`confidence` value, and an optional list of `RecognizedRegion` values when region
+segmentation is enabled.
+
+When OCR runs per region, the recognizer preserves each region confidence and
+computes an average confidence for the full result when possible.
 
 ## Outputs
 

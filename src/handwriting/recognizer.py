@@ -83,11 +83,19 @@ class HandwritingRecognizer:
                 continue
 
             regions.append(
-                RecognizedRegion(text=result.text, bounding_box=box)
+                RecognizedRegion(
+                    text=result.text,
+                    bounding_box=box,
+                    confidence=result.confidence,
+                )
             )
 
         text = "\n".join(region.text for region in regions if region.text)
-        return RecognitionResult(text=text, regions=regions)
+        return RecognitionResult(
+            text=text,
+            confidence=_average_region_confidence(regions),
+            regions=regions,
+        )
 
 
 def _crop_region(
@@ -101,6 +109,18 @@ def _crop_region(
     bottom = min(box.y + box.height + padding, image.height)
 
     return image.crop((left, top, right, bottom))
+
+
+def _average_region_confidence(regions: list[RecognizedRegion]) -> float | None:
+    confidences = [
+        region.confidence
+        for region in regions
+        if region.confidence is not None
+    ]
+    if not confidences:
+        return None
+
+    return round(sum(confidences) / len(confidences), 2)
 
 
 def _create_ocr_backend(config: RecognitionConfig) -> OCRBackend:

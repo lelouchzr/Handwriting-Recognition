@@ -5,7 +5,14 @@ def test_recognition_result_stores_text() -> None:
     result = RecognitionResult(text="hello world")
 
     assert result.text == "hello world"
+    assert result.confidence is None
     assert result.regions == []
+
+
+def test_recognition_result_stores_confidence() -> None:
+    result = RecognitionResult(text="hello world", confidence=87.5)
+
+    assert result.confidence == 87.5
 
 
 def test_bounding_box_stores_region_coordinates() -> None:
@@ -19,7 +26,8 @@ def test_bounding_box_stores_region_coordinates() -> None:
 
 def test_recognized_region_stores_text_and_bounding_box() -> None:
     box = BoundingBox(x=1, y=2, width=3, height=4)
-    region = RecognizedRegion(text="hello", bounding_box=box)
+    region = RecognizedRegion(text="hello", bounding_box=box, confidence=91.0)
 
     assert region.text == "hello"
     assert region.bounding_box == box
+    assert region.confidence == 91.0

@@ -25,6 +25,18 @@ class EmptyOCRBackend:
         return RecognitionResult(text="")
 
 
+class ConfidenceOCRBackend:
+    def __init__(self) -> None:
+        self.call_count = 0
+
+    def recognize(self, image: Image.Image) -> RecognitionResult:
+        self.call_count += 1
+        return RecognitionResult(
+            text=f"region {self.call_count}",
+            confidence=80.0 + self.call_count,
+        )
+
+
 def test_recognizer_returns_ocr_result(tmp_path: Path) -> None:
     image_path = tmp_path / "note.png"
     image = Image.new("RGB", (10, 10), color="white")
@@ -178,3 +190,27 @@ def test_recognizer_adds_padding_to_region_crop(tmp_path: Path) -> None:
     assert backend.image_size is not None
     assert backend.image_size[0] > 11
     assert backend.image_size[1] > 11
+
+
+def test_recognizer_preserves_region_confidence(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (120, 80), color="white")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((10, 10, 40, 25), fill="black")
+    draw.rectangle((10, 45, 40, 60), fill="black")
+    image.save(image_path)
+
+    config = RecognitionConfig(
+        preprocess_mode="none",
+        segment_regions=True,
+        min_region_area=50,
+    )
+    recognizer = HandwritingRecognizer(
+        config=config,
+        ocr_backend=ConfidenceOCRBackend(),
+    )
+
+    result = recognizer.recognize(image_path)
+
+    assert result.confidence == 81.5
+    assert [region.confidence for region in result.regions] == [81.0, 82.0]

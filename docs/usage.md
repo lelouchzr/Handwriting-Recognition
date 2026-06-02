@@ -66,6 +66,9 @@ uv run handwriting-recognition image.png --output-format json --output result.js
 uv run handwriting-recognition image.png --output-format markdown --output result.md
 ```
 
+JSON and Markdown exports include OCR confidence when the backend provides it.
+The default fake backend returns no confidence value.
+
 Python API:
 
 ```python
@@ -85,4 +88,5 @@ recognizer = HandwritingRecognizer(config=config)
 result = recognizer.recognize("image.png")
 
 print(result.text)
+print(result.confidence)
 ```
