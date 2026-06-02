@@ -33,6 +33,7 @@ Implemented so far:
 - optional deskew preprocessing
 - configurable threshold
 - structured `RecognitionResult` model
+- optional OCR confidence metadata
 - OCR backend protocol
 - fake OCR backend for stable tests
 - Tesseract OCR backend
@@ -111,6 +112,10 @@ Write JSON output to a file:
 ```bash
 uv run handwriting-recognition image.png --output-format json --output result.json
 ```
+
+JSON output includes OCR confidence metadata when the selected backend provides it.
+The fake backend returns `null` confidence because it is deterministic test data,
+not real OCR.
 
 Write Markdown output to a file:
 
@@ -228,10 +233,12 @@ recognizer = HandwritingRecognizer(config=config)
 result = recognizer.recognize("image.png")
 
 print(result.text)
+print(result.confidence)
 ```
 
 When `segment_regions=True`, `result.regions` contains per-region text and bounding
-boxes.
+boxes. Region results can also include per-region confidence values when the OCR
+backend provides them.
 
 ## Examples
 
@@ -271,6 +278,7 @@ Example JSON output:
 ```json
 {
   "text": "fake recognized text",
+  "confidence": null,
   "regions": []
 }
 ```
@@ -302,6 +310,7 @@ calling an OCR library directly. The main learning goals were:
 - comparing OCR output across original, grayscale, and thresholded images
 - correcting simple scan rotation before OCR
 - detecting simple text regions and preserving reading order
+- carrying OCR confidence through structured result models
 - keeping OCR backends behind a small interface
 - exporting the same recognition result as text, JSON, or Markdown
 - documenting real limitations instead of hiding imperfect OCR results
@@ -332,8 +341,7 @@ uv run mypy
 Next planned steps:
 
 1. Improve segmentation on real handwritten pages.
-2. Refine structured OCR metadata if useful.
-3. Keep documentation and examples aligned with real OCR results.
+2. Keep documentation and examples aligned with real OCR results.
 
 ## Limitations
 
