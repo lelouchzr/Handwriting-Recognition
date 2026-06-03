@@ -37,6 +37,7 @@ Implemented so far:
 - OCR backend protocol
 - fake OCR backend for stable tests
 - Tesseract OCR backend
+- Tesseract language and page segmentation mode options
 - public Python API
 - Typer CLI
 - optional CLI output file
@@ -166,6 +167,17 @@ Use Tesseract after installing the system dependency:
 uv run handwriting-recognition image.png --ocr-backend tesseract
 ```
 
+Tune Tesseract for a specific language or page layout:
+
+```bash
+uv run handwriting-recognition image.png --ocr-backend tesseract --tesseract-language fra
+uv run handwriting-recognition image.png --ocr-backend tesseract --tesseract-psm 6
+```
+
+The `--tesseract-language` option defaults to `eng`. The `--tesseract-psm`
+option maps to Tesseract's page segmentation mode and is useful when the image
+layout is known, such as a single block of text.
+
 Tune preprocessing for a specific image:
 
 ```bash
@@ -227,6 +239,8 @@ config = RecognitionConfig(
     segment_regions=False,
     min_region_area=25,
     region_padding=0,
+    tesseract_language="eng",
+    tesseract_psm=None,
 )
 recognizer = HandwritingRecognizer(config=config)
 
@@ -312,6 +326,7 @@ calling an OCR library directly. The main learning goals were:
 - detecting simple text regions and preserving reading order
 - carrying OCR confidence through structured result models
 - keeping OCR backends behind a small interface
+- exposing useful OCR backend tuning without changing the public result shape
 - exporting the same recognition result as text, JSON, or Markdown
 - documenting real limitations instead of hiding imperfect OCR results
 - maintaining code quality with tests, typing, linting, and CI
