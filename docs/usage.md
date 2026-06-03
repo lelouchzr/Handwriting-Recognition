@@ -19,6 +19,16 @@ brew install tesseract
 uv run handwriting-recognition image.png --ocr-backend tesseract
 ```
 
+Tune Tesseract:
+
+```bash
+uv run handwriting-recognition image.png --ocr-backend tesseract --tesseract-language fra
+uv run handwriting-recognition image.png --ocr-backend tesseract --tesseract-psm 6
+```
+
+`--tesseract-language` defaults to `eng`. `--tesseract-psm` forwards a page
+segmentation mode to Tesseract when the layout is known.
+
 Choose preprocessing:
 
 ```bash
@@ -82,6 +92,8 @@ config = RecognitionConfig(
     segment_regions=False,
     min_region_area=25,
     region_padding=0,
+    tesseract_language="eng",
+    tesseract_psm=6,
 )
 
 recognizer = HandwritingRecognizer(config=config)

@@ -4,6 +4,7 @@ from PIL import Image, ImageDraw
 
 from handwriting.config import RecognitionConfig
 from handwriting.models import RecognitionResult
+from handwriting.ocr.tesseract_backend import TesseractBackend
 from handwriting.recognizer import HandwritingRecognizer
 
 
@@ -214,3 +215,17 @@ def test_recognizer_preserves_region_confidence(tmp_path: Path) -> None:
 
     assert result.confidence == 81.5
     assert [region.confidence for region in result.regions] == [81.0, 82.0]
+
+
+def test_recognizer_creates_tesseract_backend_with_tuning_options() -> None:
+    config = RecognitionConfig(
+        ocr_backend="tesseract",
+        tesseract_language="fra",
+        tesseract_psm=6,
+    )
+
+    recognizer = HandwritingRecognizer(config=config)
+
+    assert isinstance(recognizer.ocr_backend, TesseractBackend)
+    assert recognizer.ocr_backend.language == "fra"
+    assert recognizer.ocr_backend.page_segmentation_mode == 6

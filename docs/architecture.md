@@ -61,6 +61,10 @@ Current backends:
 - `TesseractBackend` for local OCR through `pytesseract`, including average
   confidence when Tesseract provides word-level confidence values
 
+The Tesseract backend accepts language and page segmentation mode options from
+`RecognitionConfig`. These options stay behind the backend abstraction, so the
+rest of the pipeline still works with the generic `OCRBackend` protocol.
+
 ## Results
 
 `RecognitionResult` keeps a simple `text` field for common usage, an optional

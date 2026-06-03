@@ -128,6 +128,9 @@ def _create_ocr_backend(config: RecognitionConfig) -> OCRBackend:
         return FakeOCRBackend()
 
     if config.ocr_backend == "tesseract":
-        return TesseractBackend()
+        return TesseractBackend(
+            language=config.tesseract_language,
+            page_segmentation_mode=config.tesseract_psm,
+        )
 
     raise ValueError(f"Unsupported OCR backend: {config.ocr_backend}")

@@ -28,6 +28,8 @@ def recognize(
     min_region_width: int = 1,
     min_region_height: int = 1,
     region_padding: int = 0,
+    tesseract_language: str = "eng",
+    tesseract_psm: int | None = None,
 ) -> None:
     config = RecognitionConfig(
         threshold=threshold,
@@ -41,6 +43,8 @@ def recognize(
         min_region_width=min_region_width,
         min_region_height=min_region_height,
         region_padding=region_padding,
+        tesseract_language=tesseract_language,
+        tesseract_psm=tesseract_psm,
     )
     recognizer = HandwritingRecognizer(config=config)
 

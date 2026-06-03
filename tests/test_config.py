@@ -69,3 +69,20 @@ def test_recognition_config_has_default_region_padding() -> None:
 def test_recognition_config_rejects_negative_region_padding() -> None:
     with pytest.raises(ValidationError):
         RecognitionConfig(region_padding=-1)
+
+
+def test_recognition_config_has_default_tesseract_options() -> None:
+    config = RecognitionConfig()
+
+    assert config.tesseract_language == "eng"
+    assert config.tesseract_psm is None
+
+
+def test_recognition_config_rejects_empty_tesseract_language() -> None:
+    with pytest.raises(ValidationError):
+        RecognitionConfig(tesseract_language="")
+
+
+def test_recognition_config_rejects_invalid_tesseract_psm() -> None:
+    with pytest.raises(ValidationError):
+        RecognitionConfig(tesseract_psm=14)

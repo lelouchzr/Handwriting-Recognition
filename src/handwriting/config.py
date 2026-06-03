@@ -16,3 +16,5 @@ class RecognitionConfig(BaseModel):
     min_region_width: int = Field(default=1, ge=0)
     min_region_height: int = Field(default=1, ge=0)
     region_padding: int = Field(default=0, ge=0)
+    tesseract_language: str = Field(default="eng", min_length=1)
+    tesseract_psm: int | None = Field(default=None, ge=0, le=13)

@@ -8,6 +8,7 @@
 - deskew preprocessing for simple rotated scans
 - fake OCR backend
 - Tesseract OCR backend
+- Tesseract language and page segmentation mode options
 - OCR confidence metadata
 - CLI
 - text, JSON, and Markdown output

@@ -200,3 +200,22 @@ def test_cli_accepts_region_segmentation_tuning_options(tmp_path: Path) -> None:
     )
 
     assert result.exit_code == 0
+
+
+def test_cli_accepts_tesseract_tuning_options(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(
+        app,
+        [
+            str(image_path),
+            "--tesseract-language",
+            "fra",
+            "--tesseract-psm",
+            "6",
+        ],
+    )
+
+    assert result.exit_code == 0

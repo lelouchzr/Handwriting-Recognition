@@ -25,6 +25,7 @@ For real Tesseract checks, install the system binary first:
 ```bash
 brew install tesseract
 uv run handwriting-recognition examples/printed-ocr-sample.png --ocr-backend tesseract
+uv run handwriting-recognition examples/printed-ocr-sample.png --ocr-backend tesseract --tesseract-language eng --tesseract-psm 6
 ```
 
 Before committing:
