@@ -12,6 +12,9 @@
 - OCR confidence metadata
 - CLI
 - text, JSON, and Markdown output
+- recognition reports
+- batch directory processing
+- workflow presets
 - debug image output
 - basic OpenCV text region detection
 - bounding box visualization for detected regions

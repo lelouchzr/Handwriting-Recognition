@@ -81,3 +81,14 @@ The CLI can write results as:
 - plain text
 - JSON
 - Markdown
+
+## Workflow Layer
+
+The CLI also includes a small workflow layer:
+
+- reports summarize one recognition run as JSON metadata
+- batch processing applies the same config to every supported image in a folder
+- presets translate common OCR scenarios into practical defaults
+
+This layer sits above the recognizer and does not change the core public Python
+API.
