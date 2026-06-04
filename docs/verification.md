@@ -15,6 +15,9 @@ Verify the CLI on the included examples:
 uv run handwriting-recognition examples/printed-ocr-sample.png --output-format text
 uv run handwriting-recognition examples/printed-ocr-sample.png --output-format json
 uv run handwriting-recognition examples/printed-ocr-sample.png --output-format markdown
+uv run handwriting-recognition examples/printed-ocr-sample.png --report report.json
+uv run handwriting-recognition examples/printed-ocr-sample.png --preset printed
+uv run handwriting-recognition batch examples/ --output-dir results/
 uv run handwriting-recognition examples/printed-ocr-sample.png --deskew
 uv run handwriting-recognition examples/printed-ocr-sample.png --debug-image debug.png
 uv run handwriting-recognition examples/printed-ocr-sample.png --debug-regions regions.png

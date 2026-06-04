@@ -79,6 +79,33 @@ uv run handwriting-recognition image.png --output-format markdown --output resul
 JSON and Markdown exports include OCR confidence when the backend provides it.
 The default fake backend returns no confidence value.
 
+Write a recognition report:
+
+```bash
+uv run handwriting-recognition image.png --report report.json
+```
+
+Use presets:
+
+```bash
+uv run handwriting-recognition image.png --preset printed
+uv run handwriting-recognition image.png --preset handwritten
+uv run handwriting-recognition image.png --preset noisy
+```
+
+Preset defaults:
+
+- `printed`: threshold `220`, Tesseract PSM `6`
+- `handwritten`: no preprocessing, Tesseract PSM `11`
+- `noisy`: threshold `180`, deskew enabled, Tesseract PSM `6`
+
+Batch process a directory:
+
+```bash
+uv run handwriting-recognition batch examples/ --output-dir results/
+uv run handwriting-recognition batch examples/ --output-dir results/ --output-format json --report batch-report.json
+```
+
 Python API:
 
 ```python

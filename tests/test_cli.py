@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from unittest.mock import patch
 
@@ -219,3 +220,89 @@ def test_cli_accepts_tesseract_tuning_options(tmp_path: Path) -> None:
     )
 
     assert result.exit_code == 0
+
+
+def test_cli_writes_recognition_report(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    report_path = tmp_path / "report.json"
+    image = Image.new("RGB", (12, 8), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(
+        app,
+        [str(image_path), "--report", str(report_path)],
+    )
+
+    assert result.exit_code == 0
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["input_path"] == str(image_path)
+    assert report["image_size"] == [12, 8]
+    assert report["preprocess_mode"] == "threshold"
+    assert report["deskew"] is False
+    assert report["ocr_backend"] == "fake"
+    assert report["confidence"] is None
+    assert report["region_count"] == 0
+    assert report["text_length"] == len("fake recognized text")
+
+
+def test_cli_batch_writes_one_output_file_per_image(tmp_path: Path) -> None:
+    input_dir = tmp_path / "images"
+    output_dir = tmp_path / "results"
+    input_dir.mkdir()
+    Image.new("RGB", (10, 10), color="white").save(input_dir / "a.png")
+    Image.new("RGB", (10, 10), color="white").save(input_dir / "b.jpg")
+
+    result = runner.invoke(
+        app,
+        ["batch", str(input_dir), "--output-dir", str(output_dir)],
+    )
+
+    assert result.exit_code == 0
+    assert "Processed 2 image(s)" in result.stdout
+    assert (output_dir / "a.txt").read_text(encoding="utf-8") == (
+        "fake recognized text"
+    )
+    assert (output_dir / "b.txt").read_text(encoding="utf-8") == (
+        "fake recognized text"
+    )
+
+
+def test_cli_batch_writes_summary_report(tmp_path: Path) -> None:
+    input_dir = tmp_path / "images"
+    output_dir = tmp_path / "results"
+    report_path = tmp_path / "batch-report.json"
+    input_dir.mkdir()
+    Image.new("RGB", (10, 10), color="white").save(input_dir / "a.png")
+
+    result = runner.invoke(
+        app,
+        [
+            "batch",
+            str(input_dir),
+            "--output-dir",
+            str(output_dir),
+            "--report",
+            str(report_path),
+        ],
+    )
+
+    assert result.exit_code == 0
+    reports = json.loads(report_path.read_text(encoding="utf-8"))
+    assert len(reports) == 1
+    assert reports[0]["input_path"] == str(input_dir / "a.png")
+
+
+def test_cli_accepts_preset_option(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    report_path = tmp_path / "report.json"
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(image_path)
+
+    result = runner.invoke(
+        app,
+        [str(image_path), "--preset", "printed", "--report", str(report_path)],
+    )
+
+    assert result.exit_code == 0
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["preprocess_mode"] == "threshold"

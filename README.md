@@ -43,6 +43,9 @@ Implemented so far:
 - optional CLI output file
 - selectable OCR backend
 - text, JSON, and Markdown output formats
+- recognition report output
+- batch directory processing
+- workflow presets for printed, handwritten, and noisy inputs
 - optional text region segmentation
 - optional OCR per detected region
 - debug image output
@@ -123,6 +126,38 @@ Write Markdown output to a file:
 ```bash
 uv run handwriting-recognition image.png --output-format markdown --output result.md
 ```
+
+Write a workflow report:
+
+```bash
+uv run handwriting-recognition image.png --report report.json
+```
+
+The report contains the input path, image size, preprocessing mode, deskew flag,
+OCR backend, confidence, detected region count, and output text length.
+
+Process a directory of images:
+
+```bash
+uv run handwriting-recognition batch examples/ --output-dir results/
+```
+
+Batch mode writes one output file per image. It supports the same preprocessing,
+OCR, output format, and preset options as single-image recognition.
+
+Use a workflow preset:
+
+```bash
+uv run handwriting-recognition image.png --preset printed
+uv run handwriting-recognition image.png --preset handwritten
+uv run handwriting-recognition image.png --preset noisy
+```
+
+Presets provide practical defaults:
+
+- `printed`: threshold preprocessing, threshold `220`, Tesseract PSM `6`
+- `handwritten`: no preprocessing, Tesseract PSM `11`
+- `noisy`: threshold preprocessing, threshold `180`, deskew enabled, Tesseract PSM `6`
 
 Change the preprocessing threshold:
 
@@ -327,6 +362,7 @@ calling an OCR library directly. The main learning goals were:
 - carrying OCR confidence through structured result models
 - keeping OCR backends behind a small interface
 - exposing useful OCR backend tuning without changing the public result shape
+- designing CLI workflows for single-image and batch usage
 - exporting the same recognition result as text, JSON, or Markdown
 - documenting real limitations instead of hiding imperfect OCR results
 - maintaining code quality with tests, typing, linting, and CI
