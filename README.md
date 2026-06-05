@@ -38,6 +38,8 @@ Implemented so far:
 - fake OCR backend for stable tests
 - Tesseract OCR backend
 - Tesseract language and page segmentation mode options
+- PDF input support
+- multi-page document recognition results
 - public Python API
 - Typer CLI
 - optional CLI output file
@@ -97,6 +99,15 @@ For now, this prints text from the fake OCR backend:
 fake recognized text
 ```
 
+Run the CLI on a PDF:
+
+```bash
+uv run handwriting-recognition document.pdf --output result.md --output-format markdown
+```
+
+PDF input is converted page by page and returned as a multi-page document result.
+Reports for PDF input include `page_count`.
+
 Write the result to a file:
 
 ```bash
@@ -143,7 +154,8 @@ uv run handwriting-recognition batch examples/ --output-dir results/
 ```
 
 Batch mode writes one output file per image. It supports the same preprocessing,
-OCR, output format, and preset options as single-image recognition.
+OCR, output format, and preset options as single-image recognition. Batch mode
+also accepts `.pdf` files.
 
 Use a workflow preset:
 
@@ -363,6 +375,7 @@ calling an OCR library directly. The main learning goals were:
 - keeping OCR backends behind a small interface
 - exposing useful OCR backend tuning without changing the public result shape
 - designing CLI workflows for single-image and batch usage
+- extending an image pipeline to multi-page PDF documents
 - exporting the same recognition result as text, JSON, or Markdown
 - documenting real limitations instead of hiding imperfect OCR results
 - maintaining code quality with tests, typing, linting, and CI

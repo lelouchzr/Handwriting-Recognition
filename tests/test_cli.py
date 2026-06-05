@@ -258,7 +258,7 @@ def test_cli_batch_writes_one_output_file_per_image(tmp_path: Path) -> None:
     )
 
     assert result.exit_code == 0
-    assert "Processed 2 image(s)" in result.stdout
+    assert "Processed 2 file(s)" in result.stdout
     assert (output_dir / "a.txt").read_text(encoding="utf-8") == (
         "fake recognized text"
     )
@@ -306,3 +306,54 @@ def test_cli_accepts_preset_option(tmp_path: Path) -> None:
     assert result.exit_code == 0
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["preprocess_mode"] == "threshold"
+
+
+def test_cli_recognizes_pdf(tmp_path: Path) -> None:
+    pdf_path = tmp_path / "document.pdf"
+    output_path = tmp_path / "result.md"
+    report_path = tmp_path / "report.json"
+    first_page = Image.new("RGB", (20, 10), color="white")
+    second_page = Image.new("RGB", (20, 10), color="white")
+    first_page.save(pdf_path, save_all=True, append_images=[second_page])
+
+    result = runner.invoke(
+        app,
+        [
+            str(pdf_path),
+            "--output-format",
+            "markdown",
+            "--output",
+            str(output_path),
+            "--report",
+            str(report_path),
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert "## Page 1" in output_path.read_text(encoding="utf-8")
+    assert "## Page 2" in output_path.read_text(encoding="utf-8")
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["page_count"] == 2
+
+
+def test_cli_batch_processes_pdf_files(tmp_path: Path) -> None:
+    input_dir = tmp_path / "documents"
+    output_dir = tmp_path / "results"
+    input_dir.mkdir()
+    pdf_path = input_dir / "document.pdf"
+    Image.new("RGB", (20, 10), color="white").save(pdf_path)
+
+    result = runner.invoke(
+        app,
+        [
+            "batch",
+            str(input_dir),
+            "--output-dir",
+            str(output_dir),
+            "--output-format",
+            "json",
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert (output_dir / "document.json").exists()

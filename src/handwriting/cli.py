@@ -5,8 +5,13 @@ from typing import Annotated, Literal
 import typer
 
 from handwriting.config import RecognitionConfig
+from handwriting.document.pdf import load_pdf_pages
 from handwriting.exceptions import OCRError
-from handwriting.models import RecognitionResult
+from handwriting.models import (
+    DocumentRecognitionResult,
+    RecognitionResult,
+    RecognizedPage,
+)
 from handwriting.output.json import result_to_json
 from handwriting.output.markdown import result_to_markdown
 from handwriting.presets import PresetName, apply_preset
@@ -15,6 +20,7 @@ from handwriting.report import build_recognition_report
 
 app = typer.Typer()
 SUPPORTED_IMAGE_EXTENSIONS: set[str] = {".jpg", ".jpeg", ".png"}
+SUPPORTED_DOCUMENT_EXTENSIONS: set[str] = SUPPORTED_IMAGE_EXTENSIONS | {".pdf"}
 
 
 @app.command()
@@ -154,7 +160,7 @@ def _run_batch(
     if report is not None:
         report.write_text(json.dumps(reports, indent=2), encoding="utf-8")
 
-    typer.echo(f"Processed {len(reports)} image(s)")
+    typer.echo(f"Processed {len(reports)} file(s)")
 
 
 def _build_config(
@@ -204,17 +210,50 @@ def _build_config(
 def _recognize_or_exit(
     image_path: Path,
     config: RecognitionConfig,
-) -> RecognitionResult:
+) -> RecognitionResult | DocumentRecognitionResult:
     recognizer = HandwritingRecognizer(config=config)
     try:
+        if image_path.suffix.lower() == ".pdf":
+            return _recognize_pdf(image_path, config, recognizer)
+
         return recognizer.recognize(image_path)
     except OCRError as exc:
         typer.echo(f"Error: {exc}", err=True)
         raise typer.Exit(code=1) from exc
 
 
+def _recognize_pdf(
+    pdf_path: Path,
+    config: RecognitionConfig,
+    recognizer: HandwritingRecognizer,
+) -> DocumentRecognitionResult:
+    pages = []
+    for page_number, page_image in enumerate(load_pdf_pages(pdf_path), start=1):
+        page_result = recognizer.recognize_image(page_image)
+        pages.append(RecognizedPage(page_number=page_number, result=page_result))
+
+    text = "\n\n".join(page.result.text for page in pages if page.result.text)
+    return DocumentRecognitionResult(
+        text=text,
+        confidence=_average_page_confidence(pages),
+        pages=pages,
+    )
+
+
+def _average_page_confidence(pages: list[RecognizedPage]) -> float | None:
+    confidences = [
+        page.result.confidence
+        for page in pages
+        if page.result.confidence is not None
+    ]
+    if not confidences:
+        return None
+
+    return round(sum(confidences) / len(confidences), 2)
+
+
 def _format_result(
-    result: RecognitionResult,
+    result: RecognitionResult | DocumentRecognitionResult,
     output_format: Literal["text", "json", "markdown"],
 ) -> str:
     if output_format == "json":
@@ -229,7 +268,7 @@ def _write_report(
     report_path: Path,
     image_path: Path,
     config: RecognitionConfig,
-    result: RecognitionResult,
+    result: RecognitionResult | DocumentRecognitionResult,
 ) -> None:
     report_data = build_recognition_report(image_path, config, result)
     report_path.write_text(json.dumps(report_data, indent=2), encoding="utf-8")
@@ -239,7 +278,7 @@ def _iter_image_paths(input_dir: Path) -> list[Path]:
     return sorted(
         path
         for path in input_dir.iterdir()
-        if path.is_file() and path.suffix.lower() in SUPPORTED_IMAGE_EXTENSIONS
+        if path.is_file() and path.suffix.lower() in SUPPORTED_DOCUMENT_EXTENSIONS
     )
 
 

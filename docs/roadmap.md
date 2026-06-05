@@ -4,6 +4,7 @@
 
 - Python package foundation
 - image loading
+- PDF page loading
 - preprocessing
 - deskew preprocessing for simple rotated scans
 - fake OCR backend
@@ -14,6 +15,7 @@
 - text, JSON, and Markdown output
 - recognition reports
 - batch directory processing
+- multi-page document results
 - workflow presets
 - debug image output
 - basic OpenCV text region detection
@@ -35,4 +37,3 @@
 - cloud OCR APIs
 - web app or dashboard
 - complex layout analysis
-- multi-page PDF support

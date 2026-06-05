@@ -18,3 +18,14 @@ class RecognitionResult(BaseModel):
     text: str
     confidence: float | None = Field(default=None, ge=0, le=100)
     regions: list[RecognizedRegion] = Field(default_factory=list)
+
+
+class RecognizedPage(BaseModel):
+    page_number: int = Field(ge=1)
+    result: RecognitionResult
+
+
+class DocumentRecognitionResult(BaseModel):
+    text: str
+    confidence: float | None = Field(default=None, ge=0, le=100)
+    pages: list[RecognizedPage] = Field(default_factory=list)

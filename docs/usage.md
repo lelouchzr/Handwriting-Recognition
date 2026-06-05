@@ -12,6 +12,15 @@ Run with the fake backend:
 uv run handwriting-recognition image.png
 ```
 
+Run on a PDF:
+
+```bash
+uv run handwriting-recognition document.pdf --output result.md --output-format markdown
+```
+
+PDF files are converted page by page. JSON and Markdown outputs preserve page
+structure.
+
 Run with Tesseract:
 
 ```bash
@@ -105,6 +114,8 @@ Batch process a directory:
 uv run handwriting-recognition batch examples/ --output-dir results/
 uv run handwriting-recognition batch examples/ --output-dir results/ --output-format json --report batch-report.json
 ```
+
+Batch mode accepts `.jpg`, `.jpeg`, `.png`, and `.pdf` files.
 
 Python API:
 

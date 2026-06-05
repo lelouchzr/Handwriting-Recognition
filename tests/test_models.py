@@ -1,4 +1,10 @@
-from handwriting.models import BoundingBox, RecognitionResult, RecognizedRegion
+from handwriting.models import (
+    BoundingBox,
+    DocumentRecognitionResult,
+    RecognitionResult,
+    RecognizedPage,
+    RecognizedRegion,
+)
 
 
 def test_recognition_result_stores_text() -> None:
@@ -31,3 +37,19 @@ def test_recognized_region_stores_text_and_bounding_box() -> None:
     assert region.text == "hello"
     assert region.bounding_box == box
     assert region.confidence == 91.0
+
+
+def test_document_recognition_result_stores_pages() -> None:
+    page = RecognizedPage(
+        page_number=1,
+        result=RecognitionResult(text="hello", confidence=90.0),
+    )
+    result = DocumentRecognitionResult(
+        text="hello",
+        confidence=90.0,
+        pages=[page],
+    )
+
+    assert result.text == "hello"
+    assert result.confidence == 90.0
+    assert result.pages == [page]

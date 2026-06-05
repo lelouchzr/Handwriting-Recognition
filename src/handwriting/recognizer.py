@@ -28,7 +28,9 @@ class HandwritingRecognizer:
 
     def recognize(self, path: str | Path) -> RecognitionResult:
         image = load_image(path)
+        return self.recognize_image(image)
 
+    def recognize_image(self, image: Image.Image) -> RecognitionResult:
         if self.config.preprocess_mode == "none":
             pass
         elif self.config.preprocess_mode == "grayscale":
