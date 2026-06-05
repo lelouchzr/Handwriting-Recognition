@@ -17,6 +17,12 @@ input image
 `handwriting.image.loader` validates image paths, supports common image extensions,
 loads images with Pillow, and normalizes loaded images to RGB.
 
+## PDF Loading
+
+`handwriting.document.pdf` converts PDF pages to RGB Pillow images with
+`pypdfium2`. The CLI sends each rendered page through the same recognizer pipeline
+used for normal images.
+
 ## Preprocessing
 
 `handwriting.image.preprocessing` contains small image transformations:
@@ -71,6 +77,9 @@ rest of the pipeline still works with the generic `OCRBackend` protocol.
 `confidence` value, and an optional list of `RecognizedRegion` values when region
 segmentation is enabled.
 
+`DocumentRecognitionResult` stores combined text plus a list of `RecognizedPage`
+values for multi-page PDF input.
+
 When OCR runs per region, the recognizer preserves each region confidence and
 computes an average confidence for the full result when possible.
 
@@ -87,7 +96,7 @@ The CLI can write results as:
 The CLI also includes a small workflow layer:
 
 - reports summarize one recognition run as JSON metadata
-- batch processing applies the same config to every supported image in a folder
+- batch processing applies the same config to every supported image or PDF in a folder
 - presets translate common OCR scenarios into practical defaults
 
 This layer sits above the recognizer and does not change the core public Python
