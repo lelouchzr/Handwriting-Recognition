@@ -5,6 +5,7 @@ import typer
 
 from handwriting.cli.batch import run_batch
 from handwriting.cli.config import build_config
+from handwriting.cli.evaluate import run_evaluation
 from handwriting.cli.formatting import format_result
 from handwriting.cli.workflow import recognize_file_or_exit, write_report
 from handwriting.presets import PresetName
@@ -59,6 +60,27 @@ def main(
             tesseract_psm=tesseract_psm,
             preset=preset,
             report=report,
+        )
+        return
+
+    if args[0] == "evaluate":
+        if len(args) != 2:
+            typer.echo("Error: evaluate requires one input path", err=True)
+            raise typer.Exit(code=1)
+
+        run_evaluation(
+            input_path=Path(args[1]),
+            output=output,
+            threshold=threshold if threshold is not None else 220,
+            ocr_backend=ocr_backend,
+            segment_regions=segment_regions,
+            min_region_area=min_region_area,
+            min_region_width=min_region_width,
+            min_region_height=min_region_height,
+            region_padding=region_padding,
+            tesseract_language=tesseract_language,
+            tesseract_psm=tesseract_psm,
+            preset=preset,
         )
         return
 

@@ -47,6 +47,7 @@ Implemented so far:
 - text, JSON, and Markdown output formats
 - recognition report output
 - batch directory processing
+- evaluation report for comparing preprocessing variants
 - workflow presets for printed, handwritten, and noisy inputs
 - optional text region segmentation
 - optional OCR per detected region
@@ -156,6 +157,17 @@ uv run handwriting-recognition batch examples/ --output-dir results/
 Batch mode writes one output file per image. It supports the same preprocessing,
 OCR, output format, and preset options as single-image recognition. Batch mode
 also accepts `.pdf` files.
+
+Compare preprocessing variants on the same input:
+
+```bash
+uv run handwriting-recognition evaluate image.png --output evaluation.json
+```
+
+Evaluation mode runs OCR with `original`, `grayscale`, `threshold`, and
+`threshold + deskew` variants. The JSON output includes each variant's text,
+confidence, region count, and text length. This is meant for manual comparison,
+not as a formal accuracy benchmark.
 
 Use a workflow preset:
 

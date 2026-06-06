@@ -117,6 +117,24 @@ uv run handwriting-recognition batch examples/ --output-dir results/ --output-fo
 
 Batch mode accepts `.jpg`, `.jpeg`, `.png`, and `.pdf` files.
 
+Evaluate preprocessing variants:
+
+```bash
+uv run handwriting-recognition evaluate image.png --output evaluation.json
+uv run handwriting-recognition evaluate image.png --threshold 190 --ocr-backend tesseract --output evaluation.json
+```
+
+Evaluation mode runs the same input through four variants:
+
+- `original`
+- `grayscale`
+- `threshold`
+- `threshold + deskew`
+
+The JSON output includes text, confidence, region count, and text length for each
+case. Use it to compare preprocessing choices manually before choosing a preset
+or CLI configuration.
+
 Python API:
 
 ```python

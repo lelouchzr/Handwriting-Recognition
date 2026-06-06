@@ -105,6 +105,7 @@ This layer includes:
 
 - reports summarize one recognition run as JSON metadata
 - batch processing applies the same config to every supported image or PDF in a folder
+- evaluation compares several preprocessing variants on the same input
 - presets translate common OCR scenarios into practical defaults
 
 This layer sits above the recognizer and does not change the core public Python
