@@ -15,6 +15,7 @@
 - text, JSON, and Markdown output
 - recognition reports
 - batch directory processing
+- evaluation reports for preprocessing comparison
 - multi-page document results
 - workflow presets
 - debug image output
@@ -29,6 +30,7 @@
 
 - Improve segmentation on real handwritten pages.
 - Keep example outputs aligned with real OCR results.
+- Add a small changelog if releases continue past the portfolio milestone.
 - Add more example images only if they show a new limitation or behavior.
 
 ## Out Of Scope For Now

@@ -357,3 +357,45 @@ def test_cli_batch_processes_pdf_files(tmp_path: Path) -> None:
 
     assert result.exit_code == 0
     assert (output_dir / "document.json").exists()
+
+
+def test_cli_evaluate_outputs_comparison_json(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    Image.new("RGB", (10, 10), color="white").save(image_path)
+
+    result = runner.invoke(app, ["evaluate", str(image_path)])
+
+    assert result.exit_code == 0
+    evaluation = json.loads(result.stdout)
+    assert evaluation["input_path"] == str(image_path)
+    assert evaluation["ocr_backend"] == "fake"
+    assert [case["name"] for case in evaluation["cases"]] == [
+        "original",
+        "grayscale",
+        "threshold_220",
+        "threshold_220_deskew",
+    ]
+    assert evaluation["cases"][0]["text"] == "fake recognized text"
+
+
+def test_cli_evaluate_writes_output_file(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    output_path = tmp_path / "evaluation.json"
+    Image.new("RGB", (10, 10), color="white").save(image_path)
+
+    result = runner.invoke(
+        app,
+        [
+            "evaluate",
+            str(image_path),
+            "--threshold",
+            "190",
+            "--output",
+            str(output_path),
+        ],
+    )
+
+    assert result.exit_code == 0
+    evaluation = json.loads(output_path.read_text(encoding="utf-8"))
+    assert evaluation["cases"][2]["name"] == "threshold_190"
+    assert evaluation["cases"][3]["deskew"] is True
