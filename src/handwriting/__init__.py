@@ -8,7 +8,7 @@ from handwriting.models import (
 )
 from handwriting.recognizer import HandwritingRecognizer
 
-__version__ = "0.6.0"
+__version__ = "0.6.1"
 
 __all__ = [
     "HandwritingRecognizer",

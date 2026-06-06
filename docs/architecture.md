@@ -93,7 +93,15 @@ The CLI can write results as:
 
 ## Workflow Layer
 
-The CLI also includes a small workflow layer:
+The CLI package is split into focused modules:
+
+- `handwriting.cli.app` defines the Typer app and command options
+- `handwriting.cli.config` converts CLI options into `RecognitionConfig`
+- `handwriting.cli.workflow` runs single-file image or PDF recognition
+- `handwriting.cli.batch` handles directory processing
+- `handwriting.cli.formatting` converts results to text, JSON, or Markdown
+
+This layer includes:
 
 - reports summarize one recognition run as JSON metadata
 - batch processing applies the same config to every supported image or PDF in a folder
