@@ -61,7 +61,7 @@ def test_cli_handles_ocr_error(tmp_path: Path) -> None:
     image.save(image_path)
 
     with patch(
-        "handwriting.cli.HandwritingRecognizer.recognize",
+        "handwriting.cli.workflow.HandwritingRecognizer.recognize",
         side_effect=OCRError("OCR failed"),
     ):
         result = runner.invoke(app, [str(image_path)])
