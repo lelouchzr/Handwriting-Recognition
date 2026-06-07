@@ -165,9 +165,15 @@ uv run handwriting-recognition evaluate image.png --output evaluation.json
 ```
 
 Evaluation mode runs OCR with `original`, `grayscale`, `threshold`, and
-`threshold + deskew` variants. The JSON output includes each variant's text,
-confidence, region count, and text length. This is meant for manual comparison,
-not as a formal accuracy benchmark.
+`threshold + deskew` variants. JSON output includes each variant's text,
+confidence, region count, and text length. Markdown output is available for
+human-readable reports:
+
+```bash
+uv run handwriting-recognition evaluate image.png --output-format markdown --output evaluation.md
+```
+
+Evaluation is meant for manual comparison, not as a formal accuracy benchmark.
 
 Use a workflow preset:
 
@@ -372,6 +378,7 @@ fake recognized text
 - [Evaluation Notes](docs/evaluation.md)
 - [Verification Checklist](docs/verification.md)
 - [Contributing](docs/contributing.md)
+- [Development history](CHANGELOG.md)
 
 ## Learning Goals
 

@@ -99,3 +99,63 @@ def build_evaluation_result(
         ocr_backend=base_config.ocr_backend,
         cases=cases,
     )
+
+
+def evaluation_result_to_markdown(evaluation: EvaluationResult) -> str:
+    lines = [
+        "# OCR Evaluation",
+        "",
+        f"Input: `{evaluation.input_path}`",
+        f"Backend: `{evaluation.ocr_backend}`",
+        "",
+        (
+            "| Case | Preprocess | Threshold | Deskew | Confidence | Regions | "
+            "Text Length |"
+        ),
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+
+    for case in evaluation.cases:
+        lines.append(
+            "| "
+            f"{case.name} | "
+            f"{case.preprocess_mode} | "
+            f"{format_optional_int(case.threshold)} | "
+            f"{format_bool(case.deskew)} | "
+            f"{format_confidence(case.confidence)} | "
+            f"{case.region_count} | "
+            f"{case.text_length} |"
+        )
+
+    lines.extend(["", "## Text Outputs", ""])
+    for case in evaluation.cases:
+        lines.extend(
+            [
+                f"### {case.name}",
+                "",
+                "```text",
+                case.text,
+                "```",
+                "",
+            ]
+        )
+
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def format_optional_int(value: int | None) -> str:
+    if value is None:
+        return "-"
+    return str(value)
+
+
+def format_bool(value: bool) -> str:
+    if value:
+        return "yes"
+    return "no"
+
+
+def format_confidence(value: float | None) -> str:
+    if value is None:
+        return "-"
+    return f"{value:.2f}%"
