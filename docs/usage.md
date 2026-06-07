@@ -122,6 +122,7 @@ Evaluate preprocessing variants:
 ```bash
 uv run handwriting-recognition evaluate image.png --output evaluation.json
 uv run handwriting-recognition evaluate image.png --threshold 190 --ocr-backend tesseract --output evaluation.json
+uv run handwriting-recognition evaluate image.png --output-format markdown --output evaluation.md
 ```
 
 Evaluation mode runs the same input through four variants:
@@ -131,9 +132,10 @@ Evaluation mode runs the same input through four variants:
 - `threshold`
 - `threshold + deskew`
 
-The JSON output includes text, confidence, region count, and text length for each
-case. Use it to compare preprocessing choices manually before choosing a preset
-or CLI configuration.
+JSON output includes text, confidence, region count, and text length for each
+case. Markdown output includes a summary table plus the text returned by each
+variant. Use evaluation reports to compare preprocessing choices manually before
+choosing a preset or CLI configuration.
 
 Python API:
 

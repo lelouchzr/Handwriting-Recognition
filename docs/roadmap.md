@@ -16,6 +16,8 @@
 - recognition reports
 - batch directory processing
 - evaluation reports for preprocessing comparison
+- Markdown evaluation reports
+- changelog
 - multi-page document results
 - workflow presets
 - debug image output
@@ -28,9 +30,9 @@
 
 ## Next
 
+- Add an OCR quality engine that scores evaluation cases and selects a best result.
 - Improve segmentation on real handwritten pages.
 - Keep example outputs aligned with real OCR results.
-- Add a small changelog if releases continue past the portfolio milestone.
 - Add more example images only if they show a new limitation or behavior.
 
 ## Out Of Scope For Now

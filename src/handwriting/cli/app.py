@@ -71,6 +71,7 @@ def main(
         run_evaluation(
             input_path=Path(args[1]),
             output=output,
+            output_format="markdown" if output_format == "markdown" else "json",
             threshold=threshold if threshold is not None else 220,
             ocr_backend=ocr_backend,
             segment_regions=segment_regions,

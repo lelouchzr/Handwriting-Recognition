@@ -8,9 +8,11 @@ from handwriting.cli.config import build_config
 from handwriting.cli.workflow import recognize_file_or_exit
 from handwriting.config import RecognitionConfig
 from handwriting.evaluation import (
+    EvaluationResult,
     EvaluationVariant,
     build_evaluation_result,
     default_evaluation_variants,
+    evaluation_result_to_markdown,
 )
 from handwriting.presets import PresetName
 
@@ -18,6 +20,7 @@ from handwriting.presets import PresetName
 def run_evaluation(
     input_path: Path,
     output: Path | None = None,
+    output_format: Literal["json", "markdown"] = "json",
     threshold: int = 220,
     ocr_backend: Literal["fake", "tesseract"] = "fake",
     segment_regions: bool = False,
@@ -53,12 +56,22 @@ def run_evaluation(
         recognized_results.append((variant, result))
 
     evaluation = build_evaluation_result(input_path, base_config, recognized_results)
-    content = json.dumps(evaluation.model_dump(), indent=2)
+    content = format_evaluation(evaluation, output_format)
 
     if output is None:
         typer.echo(content)
     else:
         output.write_text(content, encoding="utf-8")
+
+
+def format_evaluation(
+    evaluation: EvaluationResult,
+    output_format: Literal["json", "markdown"],
+) -> str:
+    if output_format == "markdown":
+        return evaluation_result_to_markdown(evaluation)
+
+    return json.dumps(evaluation.model_dump(), indent=2)
 
 
 def evaluation_config(

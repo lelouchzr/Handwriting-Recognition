@@ -399,3 +399,45 @@ def test_cli_evaluate_writes_output_file(tmp_path: Path) -> None:
     evaluation = json.loads(output_path.read_text(encoding="utf-8"))
     assert evaluation["cases"][2]["name"] == "threshold_190"
     assert evaluation["cases"][3]["deskew"] is True
+
+
+def test_cli_evaluate_outputs_markdown(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    Image.new("RGB", (10, 10), color="white").save(image_path)
+
+    result = runner.invoke(
+        app,
+        ["evaluate", str(image_path), "--output-format", "markdown"],
+    )
+
+    assert result.exit_code == 0
+    assert "# OCR Evaluation" in result.stdout
+    assert (
+        "| Case | Preprocess | Threshold | Deskew | Confidence | Regions | "
+        "Text Length |"
+    ) in result.stdout
+    assert "### original" in result.stdout
+    assert "fake recognized text" in result.stdout
+
+
+def test_cli_evaluate_writes_markdown_output_file(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    output_path = tmp_path / "evaluation.md"
+    Image.new("RGB", (10, 10), color="white").save(image_path)
+
+    result = runner.invoke(
+        app,
+        [
+            "evaluate",
+            str(image_path),
+            "--output-format",
+            "markdown",
+            "--output",
+            str(output_path),
+        ],
+    )
+
+    assert result.exit_code == 0
+    content = output_path.read_text(encoding="utf-8")
+    assert "# OCR Evaluation" in content
+    assert "threshold_220_deskew" in content
