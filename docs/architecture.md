@@ -100,6 +100,7 @@ The CLI package is split into focused modules:
 - `handwriting.cli.workflow` runs single-file image or PDF recognition
 - `handwriting.cli.batch` handles directory processing
 - `handwriting.cli.formatting` converts results to text, JSON, or Markdown
+- `handwriting.cli.optimize` runs OCR optimization and report writing
 
 This layer includes:
 
@@ -107,6 +108,7 @@ This layer includes:
 - batch processing applies the same config to every supported image or PDF in a folder
 - evaluation compares several preprocessing variants on the same input and can
   export JSON or Markdown reports
+- optimization scores several OCR outputs and selects the best result
 - presets translate common OCR scenarios into practical defaults
 
 This layer sits above the recognizer and does not change the core public Python

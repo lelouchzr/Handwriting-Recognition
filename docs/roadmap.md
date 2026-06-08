@@ -17,6 +17,7 @@
 - batch directory processing
 - evaluation reports for preprocessing comparison
 - Markdown evaluation reports
+- OCR optimization workflow
 - changelog
 - multi-page document results
 - workflow presets
@@ -30,7 +31,7 @@
 
 ## Next
 
-- Add an OCR quality engine that scores evaluation cases and selects a best result.
+- Stabilize the public API and documentation.
 - Improve segmentation on real handwritten pages.
 - Keep example outputs aligned with real OCR results.
 - Add more example images only if they show a new limitation or behavior.
