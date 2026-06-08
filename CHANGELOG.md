@@ -1,5 +1,11 @@
 # Development History
 
+## Portfolio baseline
+
+- Completed the portfolio baseline.
+- Updated README, roadmap, and verification checklist for the final portfolio milestone.
+- Verified the full test, lint, type-check, build, and CLI verification workflow.
+
 ## OCR output optimization
 
 - Added the `optimize` CLI workflow.
