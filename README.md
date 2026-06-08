@@ -48,6 +48,7 @@ Implemented so far:
 - recognition report output
 - batch directory processing
 - evaluation report for comparing preprocessing variants
+- OCR optimization workflow for selecting the best scored result
 - workflow presets for printed, handwritten, and noisy inputs
 - optional text region segmentation
 - optional OCR per detected region
@@ -174,6 +175,23 @@ uv run handwriting-recognition evaluate image.png --output-format markdown --out
 ```
 
 Evaluation is meant for manual comparison, not as a formal accuracy benchmark.
+
+Automatically choose the best scored OCR result:
+
+```bash
+uv run handwriting-recognition optimize image.png --output best.txt --report optimize.json
+```
+
+Optimization mode runs several preprocessing variants, scores each OCR output,
+and writes the best text. Reports include every tested case, its score, and the
+selected best case. The score is a heuristic based on OCR confidence, readable
+characters, word count, text length, and noisy character penalties.
+
+Markdown optimization reports are also available:
+
+```bash
+uv run handwriting-recognition optimize image.png --report optimize.md --output-format markdown
+```
 
 Use a workflow preset:
 

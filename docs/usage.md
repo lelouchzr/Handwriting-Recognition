@@ -137,6 +137,18 @@ case. Markdown output includes a summary table plus the text returned by each
 variant. Use evaluation reports to compare preprocessing choices manually before
 choosing a preset or CLI configuration.
 
+Optimize OCR output:
+
+```bash
+uv run handwriting-recognition optimize image.png --output best.txt --report optimize.json
+uv run handwriting-recognition optimize image.png --ocr-backend tesseract --output best.txt --report optimize.json
+uv run handwriting-recognition optimize image.png --report optimize.md --output-format markdown
+```
+
+Optimization mode runs multiple preprocessing variants, scores their OCR output,
+and returns the best scored text. The report includes every tested case and the
+selected best case. The score is heuristic, not a formal accuracy metric.
+
 Python API:
 
 ```python

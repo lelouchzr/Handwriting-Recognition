@@ -1,5 +1,13 @@
 # Development History
 
+## OCR output optimization
+
+- Added the `optimize` CLI workflow.
+- Added OCR output scoring based on confidence, readable characters, word count,
+  text length, and noisy character penalties.
+- Added JSON and Markdown optimization reports.
+- Added tests and documentation for optimization.
+
 ## Markdown evaluation reports
 
 - Added Markdown output for evaluation reports.

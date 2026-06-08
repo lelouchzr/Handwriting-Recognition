@@ -441,3 +441,53 @@ def test_cli_evaluate_writes_markdown_output_file(tmp_path: Path) -> None:
     content = output_path.read_text(encoding="utf-8")
     assert "# OCR Evaluation" in content
     assert "threshold_220_deskew" in content
+
+
+def test_cli_optimize_writes_best_text_and_json_report(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    output_path = tmp_path / "best.txt"
+    report_path = tmp_path / "optimize.json"
+    Image.new("RGB", (10, 10), color="white").save(image_path)
+
+    result = runner.invoke(
+        app,
+        [
+            "optimize",
+            str(image_path),
+            "--output",
+            str(output_path),
+            "--report",
+            str(report_path),
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert output_path.read_text(encoding="utf-8") == "fake recognized text"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["input_path"] == str(image_path)
+    assert report["best_case"]["text"] == "fake recognized text"
+    assert len(report["cases"]) == 7
+
+
+def test_cli_optimize_writes_markdown_report(tmp_path: Path) -> None:
+    image_path = tmp_path / "note.png"
+    report_path = tmp_path / "optimize.md"
+    Image.new("RGB", (10, 10), color="white").save(image_path)
+
+    result = runner.invoke(
+        app,
+        [
+            "optimize",
+            str(image_path),
+            "--report",
+            str(report_path),
+            "--output-format",
+            "markdown",
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert "fake recognized text" in result.stdout
+    content = report_path.read_text(encoding="utf-8")
+    assert "# OCR Optimization" in content
+    assert "Best case: `original`" in content
