@@ -16,7 +16,7 @@ This project is intentionally scoped as a learning project, not a full OCR platf
 
 ## Current Status
 
-The project currently has a working minimal pipeline with selectable OCR backends:
+The project has a working local OCR pipeline with selectable OCR backends:
 
 ```text
 CLI -> config -> recognizer -> image loading -> preprocessing -> OCR backend -> result
@@ -439,15 +439,18 @@ uv run mypy
 
 ## Roadmap
 
-Next planned steps:
+Ideas for future improvements:
 
 1. Improve segmentation on real handwritten pages.
-2. Keep documentation and examples aligned with real OCR results.
+2. Add stronger handwriting-focused OCR backends.
+3. Add benchmark datasets with expected text.
+4. Keep documentation and examples aligned with real OCR results.
 
 ## Limitations
 
 This is a learning-focused local tool. It is not intended to compete with commercial
 OCR services or large handwriting recognition platforms.
 
-OCR quality depends heavily on image quality. Current preprocessing is intentionally
-minimal and will improve over time.
+OCR quality depends heavily on image quality. The optimization score is a heuristic
+for choosing a promising output, not a formal accuracy metric. Complex layouts,
+messy handwriting, and noisy scans may still require manual tuning.

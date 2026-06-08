@@ -28,11 +28,13 @@
 - tests, linting, typing, and CI
 - example images and manual evaluation notes
 - README screenshots and before/after preprocessing examples
+- complete portfolio baseline
 
-## Next
+## Future Ideas
 
-- Stabilize the public API and documentation.
 - Improve segmentation on real handwritten pages.
+- Add stronger handwriting-focused OCR backends.
+- Add benchmark datasets with expected text.
 - Keep example outputs aligned with real OCR results.
 - Add more example images only if they show a new limitation or behavior.
 

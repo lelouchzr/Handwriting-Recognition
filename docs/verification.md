@@ -22,6 +22,10 @@ uv run handwriting-recognition examples/printed-ocr-sample.pdf --output result.m
 uv run handwriting-recognition examples/printed-ocr-sample.png --deskew
 uv run handwriting-recognition examples/printed-ocr-sample.png --debug-image debug.png
 uv run handwriting-recognition examples/printed-ocr-sample.png --debug-regions regions.png
+uv run handwriting-recognition evaluate examples/printed-ocr-sample.png --output evaluation.json
+uv run handwriting-recognition evaluate examples/printed-ocr-sample.png --output-format markdown --output evaluation.md
+uv run handwriting-recognition optimize examples/printed-ocr-sample.png --output best.txt --report optimize.json
+uv run handwriting-recognition optimize examples/printed-ocr-sample.png --report optimize.md --output-format markdown
 ```
 
 For real Tesseract checks, install the system binary first:
